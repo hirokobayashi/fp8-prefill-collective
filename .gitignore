@@ -1,0 +1,11 @@
+# Benchmark result logs are data, not noise — keep them tracked.
+# (Negates any global excludes such as `*.log` on contributor machines.)
+!*.log
+
+# Editor / OS artifacts
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]

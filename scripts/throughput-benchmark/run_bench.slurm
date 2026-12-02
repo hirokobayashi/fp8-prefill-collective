@@ -60,4 +60,26 @@ for i in "${INPUT_LENGTHS[@]}"; do
     sleep 5
 done
 
+# --- 3. FP8 + compilation-config 計測 ---
+COMPILATION_CONFIG='{"level":2,"splitting_ops":[],"pass_config":{"enable_sp":true,"fuse_gemm_comms":true}}'
+
+echo "=== Starting FP8 + Compilation Config Benchmark ==="
+for i in "${INPUT_LENGTHS[@]}"; do
+    echo "Processing FP8+CompilationConfig | Input Length: $i"
+
+    srun --container-image="$CONTAINER_IMAGE" \
+         --container-mounts="$CONTAINER_MOUNTS" \
+         vllm bench throughput \
+         --model $MODEL \
+         --input-len $i \
+         --output-len 10 \
+         --num-prompts $NUM_PROMPTS \
+         --tensor-parallel-size 8 \
+         --quantization fp8 \
+         --trust-remote-code \
+         --compilation-config "$COMPILATION_CONFIG"
+
+    sleep 5
+done
+
 echo "Job finished"

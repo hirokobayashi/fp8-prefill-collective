@@ -1,0 +1,5 @@
+# Averaged from 3 remeasure runs: tp4-fp8-rr18-r1.log, tp4-fp8-rr18-r2.log, tp4-fp8-rr18-r3.log
+Request rate configured (RPS):                    18.0
+Mean TTFT (ms):                          869.89
+Median TTFT (ms):                        863.32
+P99 TTFT (ms):                           1722.27

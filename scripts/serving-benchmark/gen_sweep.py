@@ -35,7 +35,6 @@ TP4DP2_LOG_DIR = BASE / "70b-2x4gpu"
 MODEL         = "meta-llama/Llama-3.3-70B-Instruct"
 IMAGE         = "vllm-container.sqsh"
 MOUNTS        = "/data:/data"
-PARTITION     = "debug"
 
 # ── regex ──────────────────────────────────────────────────────────────────
 PROC_RE  = re.compile(r"Processing FP8.*Input Length:\s*(\d+)")
@@ -143,13 +142,12 @@ def write_srun(script_name: str, inner_path: Path, label: str) -> Path:
     srun_path = SERVING_DIR / f"run_{script_name}_srun.sh"
     srun_path.write_text(
         f"#!/bin/bash\n"
-        f"PARTITION=\"{PARTITION}\"\n"
         f"GPUS=8; CPUS=32\n"
         f"IMAGE=\"{IMAGE}\"\n"
         f"MOUNTS=\"{MOUNTS}\"\n"
         f"SCRIPT_DIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\n"
         f"echo \"{label}...\"\n"
-        f"srun -p $PARTITION --gres=gpu:$GPUS --cpus-per-task=$CPUS \\\n"
+        f"srun --gres=gpu:$GPUS --cpus-per-task=$CPUS \\\n"
         f"  --container-image=$IMAGE --container-mounts=$MOUNTS \\\n"
         f"  bash -c \"cd $SCRIPT_DIR && bash {inner_path.relative_to(SERVING_DIR)}\"\n"
     )

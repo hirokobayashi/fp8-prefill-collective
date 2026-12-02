@@ -1,0 +1,30 @@
+usage: vllm bench throughput [options]
+vllm bench <bench_type> [options] throughput: error: argument --compilation-config/-cc: 1 validation error for CompilationConfig
+level
+  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.13/v/unexpected_keyword_argument
+srun: error: srdgx00097: task 0: Exited with exit code 2
+usage: vllm bench throughput [options]
+vllm bench <bench_type> [options] throughput: error: argument --compilation-config/-cc: 1 validation error for CompilationConfig
+level
+  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.13/v/unexpected_keyword_argument
+srun: error: srdgx00097: task 0: Exited with exit code 2
+usage: vllm bench throughput [options]
+vllm bench <bench_type> [options] throughput: error: argument --compilation-config/-cc: 1 validation error for CompilationConfig
+level
+  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.13/v/unexpected_keyword_argument
+srun: error: srdgx00097: task 0: Exited with exit code 2
+usage: vllm bench throughput [options]
+vllm bench <bench_type> [options] throughput: error: argument --compilation-config/-cc: 1 validation error for CompilationConfig
+level
+  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.13/v/unexpected_keyword_argument
+srun: error: srdgx00097: task 0: Exited with exit code 2
+usage: vllm bench throughput [options]
+vllm bench <bench_type> [options] throughput: error: argument --compilation-config/-cc: 1 validation error for CompilationConfig
+level
+  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.13/v/unexpected_keyword_argument
+srun: error: srdgx00097: task 0: Exited with exit code 2

@@ -1,0 +1,303 @@
+=== Starting BF16 Benchmark ===
+Benchmarking 70B | Max Seqs: 256
+INFO 01-10 16:03:49 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-10 16:03:52 [datasets.py:507] Sampling input_len from [2047, 2047] and output_len from [10, 10]
+INFO 01-10 16:04:01 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'dtype': 'bfloat16', 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'gpu_memory_utilization': 0.95, 'max_num_seqs': 256, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 01-10 16:04:01 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-10 16:04:01 [model.py:1510] Using max model len 131072
+INFO 01-10 16:04:02 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-10 16:04:04 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:04:07 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:04:07 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m WARNING 01-10 16:04:07 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:04:07 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_23afc3db'), local_subscribe_addr='ipc:///tmp/a508a6a7-62e0-487e-a9f8-740d3de86808', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:04:10 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:04:10 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:04:10 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:04:10 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:04:10 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:04:10 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:04:11 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:04:11 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:04:22 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_2d003d1a'), local_subscribe_addr='ipc:///tmp/3f51041f-8779-491b-9aec-2336da28ebfe', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:04:22 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_c7139339'), local_subscribe_addr='ipc:///tmp/76d3e051-1095-4d40-9453-96908b260475', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:04:22 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_75f745ea'), local_subscribe_addr='ipc:///tmp/81f75a06-392e-4a84-8286-b1c4179abae1', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:04:22 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_eb4858ec'), local_subscribe_addr='ipc:///tmp/0e1ee88f-bdb0-4dbe-ac4e-5e0ef53a51dc', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:04:22 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_ee55233a'), local_subscribe_addr='ipc:///tmp/d2d3ce9f-7839-48c9-a8e0-1e0326922fe4', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:04:22 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_08e583e5'), local_subscribe_addr='ipc:///tmp/9fe98de5-cd40-433c-8813-8b4de420a4b2', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:04:23 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_e27d7a69'), local_subscribe_addr='ipc:///tmp/b180990f-93e4-465a-993d-8d413a91ea0b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:04:23 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_bda84450'), local_subscribe_addr='ipc:///tmp/fe576e45-d914-482b-9d8f-b47be8206fc3', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:04:24 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:24 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:24 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:24 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:24 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:24 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:24 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:24 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:24 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:24 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:24 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:24 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:24 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:24 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:24 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:24 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:29 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:04:29 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:04:29 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:04:29 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:04:29 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:04:29 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:04:29 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:04:29 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:04:29 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_5443c02e'), local_subscribe_addr='ipc:///tmp/20e7ce4a-b21a-4cec-b72f-654dead0f34b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:04:29 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:29 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:29 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:29 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:29 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:29 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:29 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:29 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:29 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:29 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:29 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:29 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:29 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:29 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:04:29 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:29 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:04:31 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 01-10 16:04:31 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 01-10 16:04:31 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 01-10 16:04:31 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 01-10 16:04:31 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 01-10 16:04:31 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 01-10 16:04:31 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 01-10 16:04:31 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+INFO 01-10 16:04:32 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 01-10 16:04:32 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 01-10 16:04:32 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 01-10 16:04:32 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 01-10 16:04:32 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 01-10 16:04:32 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 01-10 16:04:32 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 01-10 16:04:32 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:04:32 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:04:32 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:04:32 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:04:32 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:04:32 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:04:32 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:04:32 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:04:32 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:04:32 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:06:00 [default_loader.py:267] Loading weights took 87.52 seconds
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:06:00 [default_loader.py:267] Loading weights took 87.49 seconds
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:06:00 [default_loader.py:267] Loading weights took 87.81 seconds
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:06:01 [gpu_model_runner.py:2653] Model loading took 16.4607 GiB and 87.978792 seconds
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:06:01 [gpu_model_runner.py:2653] Model loading took 16.4607 GiB and 87.968792 seconds
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:06:01 [gpu_model_runner.py:2653] Model loading took 16.4607 GiB and 88.297724 seconds
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:06:02 [default_loader.py:267] Loading weights took 89.57 seconds
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:06:02 [default_loader.py:267] Loading weights took 89.60 seconds
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:06:02 [default_loader.py:267] Loading weights took 89.59 seconds
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:06:02 [default_loader.py:267] Loading weights took 89.54 seconds
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:06:02 [default_loader.py:267] Loading weights took 89.49 seconds
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:06:03 [gpu_model_runner.py:2653] Model loading took 16.4607 GiB and 90.101595 seconds
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:06:03 [gpu_model_runner.py:2653] Model loading took 16.4607 GiB and 90.096255 seconds
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:06:03 [gpu_model_runner.py:2653] Model loading took 16.4607 GiB and 90.120309 seconds
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:06:03 [gpu_model_runner.py:2653] Model loading took 16.4607 GiB and 90.029159 seconds
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:06:03 [gpu_model_runner.py:2653] Model loading took 16.4607 GiB and 89.914377 seconds
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:06:11 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/4d2416a934/rank_4_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:06:11 [backends.py:559] Dynamo bytecode transform time: 8.45 s
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:06:12 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/4d2416a934/rank_5_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:06:12 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/4d2416a934/rank_7_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:06:12 [backends.py:559] Dynamo bytecode transform time: 8.41 s
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:06:12 [backends.py:559] Dynamo bytecode transform time: 8.42 s
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:06:12 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/4d2416a934/rank_2_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:06:12 [backends.py:559] Dynamo bytecode transform time: 8.44 s
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:06:12 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/4d2416a934/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:06:12 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/4d2416a934/rank_1_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:06:12 [backends.py:559] Dynamo bytecode transform time: 8.55 s
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:06:12 [backends.py:559] Dynamo bytecode transform time: 8.54 s
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:06:12 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/4d2416a934/rank_6_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:06:12 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/4d2416a934/rank_3_0/backbone for vLLM's torch.compile
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:06:12 [backends.py:559] Dynamo bytecode transform time: 8.55 s
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:06:12 [backends.py:559] Dynamo bytecode transform time: 8.56 s
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:06:19 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.108 s
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:06:19 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.162 s
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:06:19 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.184 s
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:06:19 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.220 s
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:06:19 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.216 s
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:06:19 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.351 s
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:06:19 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.359 s
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:06:20 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.596 s
+[1;36m(Worker_TP3 pid=4189102)[0;0m INFO 01-10 16:06:32 [monitor.py:34] torch.compile takes 8.55 s in total
+[1;36m(Worker_TP2 pid=4189101)[0;0m INFO 01-10 16:06:32 [monitor.py:34] torch.compile takes 8.44 s in total
+[1;36m(Worker_TP6 pid=4189105)[0;0m INFO 01-10 16:06:32 [monitor.py:34] torch.compile takes 8.56 s in total
+[1;36m(Worker_TP0 pid=4189098)[0;0m INFO 01-10 16:06:32 [monitor.py:34] torch.compile takes 8.55 s in total
+[1;36m(Worker_TP4 pid=4189103)[0;0m INFO 01-10 16:06:32 [monitor.py:34] torch.compile takes 8.45 s in total
+[1;36m(Worker_TP1 pid=4189099)[0;0m INFO 01-10 16:06:32 [monitor.py:34] torch.compile takes 8.54 s in total
+[1;36m(Worker_TP7 pid=4189106)[0;0m INFO 01-10 16:06:32 [monitor.py:34] torch.compile takes 8.42 s in total
+[1;36m(Worker_TP5 pid=4189104)[0;0m INFO 01-10 16:06:32 [monitor.py:34] torch.compile takes 8.41 s in total
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:07:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:08:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:09:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:10:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:11:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:12:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:13:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:14:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:15:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:16:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:17:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:18:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:19:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:20:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:21:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:22:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:23:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:24:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:25:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:26:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:27:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:28:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:29:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:30:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:31:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:32:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:33:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:34:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:35:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:36:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:37:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:38:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:39:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:40:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:41:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:42:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:43:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:44:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:45:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:46:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:47:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:48:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:49:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:50:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:51:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:52:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:53:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:54:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:55:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:56:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:57:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:58:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 16:59:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:00:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:01:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:02:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:03:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:04:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:05:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:06:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:07:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:08:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:09:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:10:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:11:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:12:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:13:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:14:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:15:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:16:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:17:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:18:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:19:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:20:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:21:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:22:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:23:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:24:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:25:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:26:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:27:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:28:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:29:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:30:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:31:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:32:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:33:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:34:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:35:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:36:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:37:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:38:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:39:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:40:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:41:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).
+[1;36m(EngineCore_DP0 pid=4188884)[0;0m INFO 01-10 17:42:03 [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).

@@ -1,0 +1,23 @@
+Job started on srdgx00140
+Starting 8 parallel instances of 8B model...
+Launching task on GPU 0 > logs_scaleout/gpu_0.log
+Launching task on GPU 2 > logs_scaleout/gpu_2.log
+Launching task on GPU 1 > logs_scaleout/gpu_1.log
+Launching task on GPU 4 > logs_scaleout/gpu_4.log
+Launching task on GPU 3 > logs_scaleout/gpu_3.log
+Launching task on GPU 5 > logs_scaleout/gpu_5.log
+Launching task on GPU 6 > logs_scaleout/gpu_6.log
+Launching task on GPU 7 > logs_scaleout/gpu_7.log
+All 8 instances finished.
+=== Summary of Scale-out Performance ===
+GPU 0: 27.81 req/s
+GPU 1: 27.23 req/s
+GPU 2: 27.98 req/s
+GPU 3: 28.58 req/s
+GPU 4: 28.20 req/s
+GPU 5: 27.59 req/s
+GPU 6: 28.18 req/s
+GPU 7: 27.90 req/s
+----------------------------------------
+Total Node Throughput: 223.47 req/s
+Job finished

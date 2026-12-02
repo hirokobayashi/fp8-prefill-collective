@@ -1,0 +1,1269 @@
+Job started on srdgx00161
+=== Starting FP8 + Compilation Config Benchmark ===
+Processing FP8+CompilationConfig | Input Length: 512
+INFO 05-19 19:38:41 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 05-19 19:38:45 [datasets.py:507] Sampling input_len from [511, 511] and output_len from [10, 10]
+INFO 05-19 19:38:47 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'compilation_config': {"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":null,"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":null,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":null,"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":null,"local_cache_dir":null}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 05-19 19:38:47 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 05-19 19:38:47 [model.py:1510] Using max model len 131072
+INFO 05-19 19:38:47 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-19 19:38:50 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:38:53 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:38:53 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m WARNING 05-19 19:38:53 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:38:54 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_2a08ded2'), local_subscribe_addr='ipc:///tmp/12fed1f8-6350-4bf7-84ca-63bfc8ff4191', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:38:56 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:38:56 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:38:57 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:38:57 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:38:57 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:38:57 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:38:57 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:38:57 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:39:08 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_ab2487a8'), local_subscribe_addr='ipc:///tmp/1b28f05e-cf64-4b18-a875-73d0bb45dc6c', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:39:08 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_4d1e3215'), local_subscribe_addr='ipc:///tmp/036d835d-2fe4-4573-8585-f2c9b4fc7ca7', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:39:08 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_6e3301fb'), local_subscribe_addr='ipc:///tmp/481ad571-3e7c-404e-b485-0adce1714000', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:39:08 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_3d049e4f'), local_subscribe_addr='ipc:///tmp/fc58457d-cfc7-4543-92fc-6689c12ff401', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:39:08 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_5601ffc8'), local_subscribe_addr='ipc:///tmp/0f6cc4c0-c2fc-4217-8100-a96c9a8441dd', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:39:08 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_4cb81564'), local_subscribe_addr='ipc:///tmp/43c127a6-9b37-4fe6-a423-3633e82898c5', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:39:08 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_d0dcbbe0'), local_subscribe_addr='ipc:///tmp/0b1cf6e2-e58d-4f72-af7a-c13d62c828ed', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:39:08 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_ab4db043'), local_subscribe_addr='ipc:///tmp/e397fd81-6c81-477a-a8f2-a36facd1855d', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:39:10 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:10 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:10 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:10 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:10 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:10 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:10 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:10 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:10 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:10 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:10 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:10 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:10 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:10 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:10 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:10 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:14 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:39:14 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:39:14 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:39:14 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:39:14 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:39:14 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:39:14 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:39:14 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:39:14 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_f0e67830'), local_subscribe_addr='ipc:///tmp/c57a5f58-a5fa-49ff-8148-56a2971ccbfc', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:39:14 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:14 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:14 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:14 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:14 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:14 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:14 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:14 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:14 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:14 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:14 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:14 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:14 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:14 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:14 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:39:14 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:39:17 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 05-19 19:39:17 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 05-19 19:39:17 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 05-19 19:39:17 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 05-19 19:39:17 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 05-19 19:39:17 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 05-19 19:39:17 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+INFO 05-19 19:39:17 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 05-19 19:39:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:39:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:39:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:39:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:39:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:39:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:39:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:39:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(Worker_TP0 pid=3912410)[0;0m INFO 05-19 19:39:17 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP3 pid=3912415)[0;0m INFO 05-19 19:39:17 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP1 pid=3912411)[0;0m INFO 05-19 19:39:17 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP7 pid=3912419)[0;0m INFO 05-19 19:39:17 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP6 pid=3912418)[0;0m INFO 05-19 19:39:17 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP2 pid=3912414)[0;0m INFO 05-19 19:39:17 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP4 pid=3912416)[0;0m INFO 05-19 19:39:17 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP5 pid=3912417)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP0 pid=3912410)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP1 pid=3912411)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP2 pid=3912414)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP6 pid=3912418)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP7 pid=3912419)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP3 pid=3912415)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP4 pid=3912416)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP2 pid=3912414)[0;0m INFO 05-19 19:39:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP1 pid=3912411)[0;0m INFO 05-19 19:39:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=3912410)[0;0m INFO 05-19 19:39:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP7 pid=3912419)[0;0m INFO 05-19 19:39:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP6 pid=3912418)[0;0m INFO 05-19 19:39:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP3 pid=3912415)[0;0m INFO 05-19 19:39:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP4 pid=3912416)[0;0m INFO 05-19 19:39:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP5 pid=3912417)[0;0m INFO 05-19 19:39:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP5 pid=3912417)[0;0m INFO 05-19 19:39:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP6 pid=3912418)[0;0m INFO 05-19 19:40:31 [default_loader.py:267] Loading weights took 73.36 seconds
+[1;36m(Worker_TP7 pid=3912419)[0;0m INFO 05-19 19:40:31 [default_loader.py:267] Loading weights took 73.36 seconds
+[1;36m(Worker_TP6 pid=3912418)[0;0m INFO 05-19 19:40:32 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 73.946448 seconds
+[1;36m(Worker_TP7 pid=3912419)[0;0m INFO 05-19 19:40:32 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 73.950897 seconds
+[1;36m(Worker_TP5 pid=3912417)[0;0m INFO 05-19 19:40:34 [default_loader.py:267] Loading weights took 75.59 seconds
+[1;36m(Worker_TP4 pid=3912416)[0;0m INFO 05-19 19:40:34 [default_loader.py:267] Loading weights took 75.71 seconds
+[1;36m(Worker_TP5 pid=3912417)[0;0m INFO 05-19 19:40:34 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 76.114935 seconds
+[1;36m(Worker_TP4 pid=3912416)[0;0m INFO 05-19 19:40:34 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 76.291857 seconds
+[1;36m(Worker_TP3 pid=3912415)[0;0m INFO 05-19 19:40:37 [default_loader.py:267] Loading weights took 78.79 seconds
+[1;36m(Worker_TP0 pid=3912410)[0;0m INFO 05-19 19:40:37 [default_loader.py:267] Loading weights took 78.82 seconds
+[1;36m(Worker_TP1 pid=3912411)[0;0m INFO 05-19 19:40:37 [default_loader.py:267] Loading weights took 78.82 seconds
+[1;36m(Worker_TP2 pid=3912414)[0;0m INFO 05-19 19:40:37 [default_loader.py:267] Loading weights took 78.84 seconds
+[1;36m(Worker_TP1 pid=3912411)[0;0m INFO 05-19 19:40:38 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 79.418175 seconds
+[1;36m(Worker_TP2 pid=3912414)[0;0m INFO 05-19 19:40:38 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 79.417942 seconds
+[1;36m(Worker_TP3 pid=3912415)[0;0m INFO 05-19 19:40:38 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 79.388257 seconds
+[1;36m(Worker_TP0 pid=3912410)[0;0m INFO 05-19 19:40:38 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 79.416659 seconds
+[1;36m(Worker_TP5 pid=3912417)[0;0m INFO 05-19 19:40:53 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP1 pid=3912411)[0;0m INFO 05-19 19:40:53 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP0 pid=3912410)[0;0m INFO 05-19 19:40:53 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP4 pid=3912416)[0;0m INFO 05-19 19:40:53 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP2 pid=3912414)[0;0m INFO 05-19 19:40:53 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP3 pid=3912415)[0;0m INFO 05-19 19:40:54 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP6 pid=3912418)[0;0m INFO 05-19 19:40:54 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP7 pid=3912419)[0;0m INFO 05-19 19:40:54 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:54 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(Worker_TP4 pid=3912416)[0;0m WARNING 05-19 19:40:55 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP5 pid=3912417)[0;0m WARNING 05-19 19:40:55 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP0 pid=3912410)[0;0m WARNING 05-19 19:40:55 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP7 pid=3912419)[0;0m WARNING 05-19 19:40:55 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP4 pid=3912416)[0;0m WARNING 05-19 19:40:55 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP5 pid=3912417)[0;0m WARNING 05-19 19:40:55 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP3 pid=3912415)[0;0m WARNING 05-19 19:40:55 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP6 pid=3912418)[0;0m WARNING 05-19 19:40:55 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP0 pid=3912410)[0;0m WARNING 05-19 19:40:55 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP7 pid=3912419)[0;0m WARNING 05-19 19:40:55 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP2 pid=3912414)[0;0m WARNING 05-19 19:40:55 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP1 pid=3912411)[0;0m WARNING 05-19 19:40:55 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP3 pid=3912415)[0;0m WARNING 05-19 19:40:55 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP6 pid=3912418)[0;0m WARNING 05-19 19:40:55 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP2 pid=3912414)[0;0m WARNING 05-19 19:40:55 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP1 pid=3912411)[0;0m WARNING 05-19 19:40:55 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(EngineCore_DP0 pid=3912299)[0;0m INFO 05-19 19:40:55 [core.py:210] init engine (profile, create kv cache, warmup model) took 17.51 seconds
+INFO 05-19 19:40:56 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 97959
+INFO 05-19 19:40:56 [llm.py:306] Supported_tasks: ['generate']
+INFO 05-19 19:41:08 [loggers.py:127] Engine 000: Avg prompt throughput: 29701.4 tokens/s, Avg generation throughput: 468.4 tokens/s, Running: 286 reqs, Waiting: 1269 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.2%
+INFO 05-19 19:41:18 [loggers.py:127] Engine 000: Avg prompt throughput: 30291.4 tokens/s, Avg generation throughput: 590.9 tokens/s, Running: 287 reqs, Waiting: 666 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.6%
+INFO 05-19 19:41:29 [loggers.py:127] Engine 000: Avg prompt throughput: 30163.4 tokens/s, Avg generation throughput: 591.5 tokens/s, Running: 286 reqs, Waiting: 64 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.7%
+[1;36m(Worker_TP0 pid=3912410)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP0 pid=3912410)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP1 pid=3912411)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP1 pid=3912411)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP2 pid=3912414)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP2 pid=3912414)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP3 pid=3912415)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP3 pid=3912415)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP4 pid=3912416)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP5 pid=3912417)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP6 pid=3912418)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP7 pid=3912419)[0;0m INFO 05-19 19:41:30 [multiproc_executor.py:558] Parent process exited, terminating worker
+Throughput: 58.86 requests/s, 30663.40 total tokens/s, 588.63 output tokens/s
+Total num prompt tokens:  1021856
+Total num output tokens:  20000
+Processing FP8+CompilationConfig | Input Length: 1024
+INFO 05-19 19:42:05 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 05-19 19:42:08 [datasets.py:507] Sampling input_len from [1023, 1023] and output_len from [10, 10]
+INFO 05-19 19:42:13 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'compilation_config': {"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":null,"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":null,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":null,"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":null,"local_cache_dir":null}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 05-19 19:42:13 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 05-19 19:42:13 [model.py:1510] Using max model len 131072
+INFO 05-19 19:42:13 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-19 19:42:16 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:42:19 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:42:19 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m WARNING 05-19 19:42:19 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:42:19 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_c05e09d2'), local_subscribe_addr='ipc:///tmp/f79224c0-a17c-4c8f-9989-fec4a6c6dee2', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:42:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:42:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:42:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:42:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:42:23 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:42:23 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:42:23 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:42:23 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:42:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_7c2d1c14'), local_subscribe_addr='ipc:///tmp/acb49538-6fab-41b9-af24-00f5db05101d', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:42:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_d9520919'), local_subscribe_addr='ipc:///tmp/600edbe5-d36f-41a9-a785-7cf88534093a', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:42:35 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_821c8207'), local_subscribe_addr='ipc:///tmp/4074168b-8c31-4880-9f2b-daa9d3d1ab3f', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:42:35 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_58370d53'), local_subscribe_addr='ipc:///tmp/696d7466-8c64-40b1-b819-fc928e43e506', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:42:35 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_4329d237'), local_subscribe_addr='ipc:///tmp/3cea2923-2606-48b3-bf66-aabb8f0671d2', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:42:35 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_82fe5b24'), local_subscribe_addr='ipc:///tmp/98c750b5-5995-4cb9-9d7c-c4e8416c985f', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:42:35 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_a172e65c'), local_subscribe_addr='ipc:///tmp/861c5306-a617-4635-8460-97ff6571130d', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:42:35 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_2adf36a4'), local_subscribe_addr='ipc:///tmp/3a93d1cf-aa96-4876-93a3-d717d20a2e3b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:42:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:42:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:42:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:42:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:42:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:42:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:42:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:42:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:42:41 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_25228d31'), local_subscribe_addr='ipc:///tmp/d3075493-9fec-4dc9-806d-ce22a937c62b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:42:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:42:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:42:43 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 05-19 19:42:43 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 05-19 19:42:43 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 05-19 19:42:43 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 05-19 19:42:43 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+INFO 05-19 19:42:43 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 05-19 19:42:43 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 05-19 19:42:43 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 05-19 19:42:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:42:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:42:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:42:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:42:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:42:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:42:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:42:44 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(Worker_TP4 pid=3917976)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP6 pid=3917980)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP1 pid=3917972)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP7 pid=3917981)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP5 pid=3917979)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP3 pid=3917974)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP0 pid=3917971)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP4 pid=3917976)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP6 pid=3917980)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP1 pid=3917972)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP7 pid=3917981)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP2 pid=3917973)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP5 pid=3917979)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP4 pid=3917976)[0;0m INFO 05-19 19:42:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP6 pid=3917980)[0;0m INFO 05-19 19:42:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP1 pid=3917972)[0;0m INFO 05-19 19:42:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP3 pid=3917974)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP7 pid=3917981)[0;0m INFO 05-19 19:42:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=3917971)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP5 pid=3917979)[0;0m INFO 05-19 19:42:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP3 pid=3917974)[0;0m INFO 05-19 19:42:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=3917971)[0;0m INFO 05-19 19:42:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP2 pid=3917973)[0;0m INFO 05-19 19:42:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP2 pid=3917973)[0;0m INFO 05-19 19:42:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP6 pid=3917980)[0;0m INFO 05-19 19:42:56 [default_loader.py:267] Loading weights took 11.89 seconds
+[1;36m(Worker_TP1 pid=3917972)[0;0m INFO 05-19 19:42:56 [default_loader.py:267] Loading weights took 12.04 seconds
+[1;36m(Worker_TP6 pid=3917980)[0;0m INFO 05-19 19:42:57 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 12.376646 seconds
+[1;36m(Worker_TP1 pid=3917972)[0;0m INFO 05-19 19:42:57 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 12.525488 seconds
+[1;36m(Worker_TP7 pid=3917981)[0;0m INFO 05-19 19:42:57 [default_loader.py:267] Loading weights took 12.79 seconds
+[1;36m(Worker_TP4 pid=3917976)[0;0m INFO 05-19 19:42:57 [default_loader.py:267] Loading weights took 13.03 seconds
+[1;36m(Worker_TP5 pid=3917979)[0;0m INFO 05-19 19:42:58 [default_loader.py:267] Loading weights took 13.00 seconds
+[1;36m(Worker_TP7 pid=3917981)[0;0m INFO 05-19 19:42:58 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 13.283551 seconds
+[1;36m(Worker_TP4 pid=3917976)[0;0m INFO 05-19 19:42:58 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 13.513647 seconds
+[1;36m(Worker_TP5 pid=3917979)[0;0m INFO 05-19 19:42:58 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 13.505876 seconds
+[1;36m(Worker_TP2 pid=3917973)[0;0m INFO 05-19 19:42:59 [default_loader.py:267] Loading weights took 14.14 seconds
+[1;36m(Worker_TP3 pid=3917974)[0;0m INFO 05-19 19:42:59 [default_loader.py:267] Loading weights took 14.33 seconds
+[1;36m(Worker_TP0 pid=3917971)[0;0m INFO 05-19 19:42:59 [default_loader.py:267] Loading weights took 14.74 seconds
+[1;36m(Worker_TP3 pid=3917974)[0;0m INFO 05-19 19:42:59 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 14.838509 seconds
+[1;36m(Worker_TP2 pid=3917973)[0;0m INFO 05-19 19:42:59 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 14.540632 seconds
+[1;36m(Worker_TP0 pid=3917971)[0;0m INFO 05-19 19:43:00 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 15.254820 seconds
+[1;36m(Worker_TP6 pid=3917980)[0;0m INFO 05-19 19:43:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP4 pid=3917976)[0;0m INFO 05-19 19:43:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP5 pid=3917979)[0;0m INFO 05-19 19:43:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP7 pid=3917981)[0;0m INFO 05-19 19:43:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP0 pid=3917971)[0;0m INFO 05-19 19:43:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP1 pid=3917972)[0;0m INFO 05-19 19:43:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP2 pid=3917973)[0;0m INFO 05-19 19:43:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP3 pid=3917974)[0;0m INFO 05-19 19:43:17 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(Worker_TP7 pid=3917981)[0;0m WARNING 05-19 19:43:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP4 pid=3917976)[0;0m WARNING 05-19 19:43:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP0 pid=3917971)[0;0m WARNING 05-19 19:43:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP5 pid=3917979)[0;0m WARNING 05-19 19:43:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP6 pid=3917980)[0;0m WARNING 05-19 19:43:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP1 pid=3917972)[0;0m WARNING 05-19 19:43:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP3 pid=3917974)[0;0m WARNING 05-19 19:43:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP2 pid=3917973)[0;0m WARNING 05-19 19:43:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP7 pid=3917981)[0;0m WARNING 05-19 19:43:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP0 pid=3917971)[0;0m WARNING 05-19 19:43:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP4 pid=3917976)[0;0m WARNING 05-19 19:43:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP6 pid=3917980)[0;0m WARNING 05-19 19:43:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP5 pid=3917979)[0;0m WARNING 05-19 19:43:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP1 pid=3917972)[0;0m WARNING 05-19 19:43:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP3 pid=3917974)[0;0m WARNING 05-19 19:43:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP2 pid=3917973)[0;0m WARNING 05-19 19:43:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(EngineCore_DP0 pid=3917631)[0;0m INFO 05-19 19:43:18 [core.py:210] init engine (profile, create kv cache, warmup model) took 17.82 seconds
+INFO 05-19 19:43:18 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 97959
+INFO 05-19 19:43:18 [llm.py:306] Supported_tasks: ['generate']
+INFO 05-19 19:43:33 [loggers.py:127] Engine 000: Avg prompt throughput: 29981.5 tokens/s, Avg generation throughput: 244.3 tokens/s, Running: 145 reqs, Waiting: 1569 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.2%
+INFO 05-19 19:43:43 [loggers.py:127] Engine 000: Avg prompt throughput: 30514.9 tokens/s, Avg generation throughput: 298.6 tokens/s, Running: 144 reqs, Waiting: 1266 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.2%
+INFO 05-19 19:43:53 [loggers.py:127] Engine 000: Avg prompt throughput: 30663.4 tokens/s, Avg generation throughput: 298.8 tokens/s, Running: 146 reqs, Waiting: 962 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.4%
+INFO 05-19 19:44:03 [loggers.py:127] Engine 000: Avg prompt throughput: 30570.0 tokens/s, Avg generation throughput: 299.6 tokens/s, Running: 145 reqs, Waiting: 658 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.6%
+INFO 05-19 19:44:14 [loggers.py:127] Engine 000: Avg prompt throughput: 30460.7 tokens/s, Avg generation throughput: 298.4 tokens/s, Running: 145 reqs, Waiting: 355 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.6%
+INFO 05-19 19:44:24 [loggers.py:127] Engine 000: Avg prompt throughput: 30600.3 tokens/s, Avg generation throughput: 298.7 tokens/s, Running: 145 reqs, Waiting: 51 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.7%
+[1;36m(Worker_TP0 pid=3917971)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP1 pid=3917972)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP0 pid=3917971)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP1 pid=3917972)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP2 pid=3917973)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP3 pid=3917974)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP4 pid=3917976)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP2 pid=3917973)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP3 pid=3917974)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP4 pid=3917976)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP5 pid=3917979)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP6 pid=3917980)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP5 pid=3917979)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP6 pid=3917980)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP7 pid=3917981)[0;0m INFO 05-19 19:44:26 [multiproc_executor.py:558] Parent process exited, terminating worker
+Throughput: 29.79 requests/s, 30755.98 total tokens/s, 297.89 output tokens/s
+Total num prompt tokens:  2044935
+Total num output tokens:  20000
+Processing FP8+CompilationConfig | Input Length: 2048
+INFO 05-19 19:44:59 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 05-19 19:45:03 [datasets.py:507] Sampling input_len from [2047, 2047] and output_len from [10, 10]
+INFO 05-19 19:45:12 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'compilation_config': {"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":null,"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":null,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":null,"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":null,"local_cache_dir":null}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 05-19 19:45:12 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 05-19 19:45:12 [model.py:1510] Using max model len 131072
+INFO 05-19 19:45:12 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-19 19:45:15 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:45:18 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:45:18 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m WARNING 05-19 19:45:18 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:45:18 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_8ec6bae7'), local_subscribe_addr='ipc:///tmp/1de23a29-cfe4-42c3-a358-1fb553b3cc0b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:45:21 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:45:21 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:45:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:45:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:45:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:45:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:45:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:45:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:45:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_e9e3cd33'), local_subscribe_addr='ipc:///tmp/9d202ec7-6a7b-4499-9adc-0db1638b9ed9', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:45:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_ef6bb39c'), local_subscribe_addr='ipc:///tmp/41da42a8-23a9-40b1-8c64-5d8a10a1e683', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:45:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_00d4f81b'), local_subscribe_addr='ipc:///tmp/ed00a26e-c6bf-41af-8e4d-93c0639e26d5', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:45:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_8281e9f3'), local_subscribe_addr='ipc:///tmp/e28a3a76-ac8f-4a5e-985b-ed1928d50086', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:45:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_2a7a3314'), local_subscribe_addr='ipc:///tmp/87615923-15b9-4427-9941-7abee97a580f', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:45:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_18ba673f'), local_subscribe_addr='ipc:///tmp/c1d18fa5-67fc-419c-ab1d-d45303d54272', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:45:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_53c0dd90'), local_subscribe_addr='ipc:///tmp/ba6acf7a-400b-4eec-94da-6a59b6141f97', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:45:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_e49f2949'), local_subscribe_addr='ipc:///tmp/d57fce97-a69e-425c-8fed-bc0a0a14df97', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:45:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:45:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:45:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:45:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:45:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:45:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:45:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:45:41 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:45:41 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_c5778ec5'), local_subscribe_addr='ipc:///tmp/c2e29fa6-05f4-42b7-8104-ac54bff3c285', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:45:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:41 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:45:41 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:45:43 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 05-19 19:45:43 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 05-19 19:45:43 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 05-19 19:45:43 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 05-19 19:45:43 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 05-19 19:45:43 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 05-19 19:45:43 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+INFO 05-19 19:45:43 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 05-19 19:45:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:45:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:45:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:45:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:45:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:45:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:45:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:45:43 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(Worker_TP3 pid=3922380)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP6 pid=3922383)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP7 pid=3922384)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP4 pid=3922381)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP2 pid=3922379)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP1 pid=3922378)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP0 pid=3922377)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP3 pid=3922380)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP5 pid=3922382)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP6 pid=3922383)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP3 pid=3922380)[0;0m INFO 05-19 19:45:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP2 pid=3922379)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP4 pid=3922381)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP7 pid=3922384)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP6 pid=3922383)[0;0m INFO 05-19 19:45:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP1 pid=3922378)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP0 pid=3922377)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP5 pid=3922382)[0;0m INFO 05-19 19:45:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP2 pid=3922379)[0;0m INFO 05-19 19:45:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP4 pid=3922381)[0;0m INFO 05-19 19:45:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP7 pid=3922384)[0;0m INFO 05-19 19:45:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP1 pid=3922378)[0;0m INFO 05-19 19:45:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=3922377)[0;0m INFO 05-19 19:45:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP5 pid=3922382)[0;0m INFO 05-19 19:45:44 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP3 pid=3922380)[0;0m INFO 05-19 19:45:56 [default_loader.py:267] Loading weights took 11.23 seconds
+[1;36m(Worker_TP2 pid=3922379)[0;0m INFO 05-19 19:45:56 [default_loader.py:267] Loading weights took 11.60 seconds
+[1;36m(Worker_TP3 pid=3922380)[0;0m INFO 05-19 19:45:56 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 11.892779 seconds
+[1;36m(Worker_TP6 pid=3922383)[0;0m INFO 05-19 19:45:57 [default_loader.py:267] Loading weights took 12.24 seconds
+[1;36m(Worker_TP2 pid=3922379)[0;0m INFO 05-19 19:45:57 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 12.242174 seconds
+[1;36m(Worker_TP6 pid=3922383)[0;0m INFO 05-19 19:45:57 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 12.847592 seconds
+[1;36m(Worker_TP7 pid=3922384)[0;0m INFO 05-19 19:45:57 [default_loader.py:267] Loading weights took 12.83 seconds
+[1;36m(Worker_TP7 pid=3922384)[0;0m INFO 05-19 19:45:58 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 13.495352 seconds
+[1;36m(Worker_TP1 pid=3922378)[0;0m INFO 05-19 19:45:58 [default_loader.py:267] Loading weights took 13.41 seconds
+[1;36m(Worker_TP5 pid=3922382)[0;0m INFO 05-19 19:45:58 [default_loader.py:267] Loading weights took 13.79 seconds
+[1;36m(Worker_TP1 pid=3922378)[0;0m INFO 05-19 19:45:59 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 14.068334 seconds
+[1;36m(Worker_TP5 pid=3922382)[0;0m INFO 05-19 19:45:59 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 14.418007 seconds
+[1;36m(Worker_TP0 pid=3922377)[0;0m INFO 05-19 19:45:59 [default_loader.py:267] Loading weights took 14.61 seconds
+[1;36m(Worker_TP4 pid=3922381)[0;0m INFO 05-19 19:45:59 [default_loader.py:267] Loading weights took 14.76 seconds
+[1;36m(Worker_TP0 pid=3922377)[0;0m INFO 05-19 19:46:00 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 15.276150 seconds
+[1;36m(Worker_TP4 pid=3922381)[0;0m INFO 05-19 19:46:00 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 15.407419 seconds
+[1;36m(Worker_TP0 pid=3922377)[0;0m INFO 05-19 19:46:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP5 pid=3922382)[0;0m INFO 05-19 19:46:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP3 pid=3922380)[0;0m INFO 05-19 19:46:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP1 pid=3922378)[0;0m INFO 05-19 19:46:16 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP4 pid=3922381)[0;0m INFO 05-19 19:46:17 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP6 pid=3922383)[0;0m INFO 05-19 19:46:17 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP2 pid=3922379)[0;0m INFO 05-19 19:46:17 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP7 pid=3922384)[0;0m INFO 05-19 19:46:17 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(Worker_TP1 pid=3922378)[0;0m WARNING 05-19 19:46:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP0 pid=3922377)[0;0m WARNING 05-19 19:46:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP2 pid=3922379)[0;0m WARNING 05-19 19:46:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP3 pid=3922380)[0;0m WARNING 05-19 19:46:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP1 pid=3922378)[0;0m WARNING 05-19 19:46:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP0 pid=3922377)[0;0m WARNING 05-19 19:46:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP2 pid=3922379)[0;0m WARNING 05-19 19:46:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP7 pid=3922384)[0;0m WARNING 05-19 19:46:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP4 pid=3922381)[0;0m WARNING 05-19 19:46:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP5 pid=3922382)[0;0m WARNING 05-19 19:46:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP3 pid=3922380)[0;0m WARNING 05-19 19:46:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP6 pid=3922383)[0;0m WARNING 05-19 19:46:18 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP7 pid=3922384)[0;0m WARNING 05-19 19:46:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP5 pid=3922382)[0;0m WARNING 05-19 19:46:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP4 pid=3922381)[0;0m WARNING 05-19 19:46:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP6 pid=3922383)[0;0m WARNING 05-19 19:46:18 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(EngineCore_DP0 pid=3922292)[0;0m INFO 05-19 19:46:18 [core.py:210] init engine (profile, create kv cache, warmup model) took 17.83 seconds
+INFO 05-19 19:46:18 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 97959
+INFO 05-19 19:46:18 [llm.py:306] Supported_tasks: ['generate']
+INFO 05-19 19:46:36 [loggers.py:127] Engine 000: Avg prompt throughput: 30113.0 tokens/s, Avg generation throughput: 127.1 tokens/s, Running: 73 reqs, Waiting: 1735 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:46:47 [loggers.py:127] Engine 000: Avg prompt throughput: 30682.3 tokens/s, Avg generation throughput: 150.0 tokens/s, Running: 73 reqs, Waiting: 1583 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.2%
+INFO 05-19 19:46:57 [loggers.py:127] Engine 000: Avg prompt throughput: 30840.1 tokens/s, Avg generation throughput: 150.8 tokens/s, Running: 73 reqs, Waiting: 1430 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:47:07 [loggers.py:127] Engine 000: Avg prompt throughput: 30453.7 tokens/s, Avg generation throughput: 148.8 tokens/s, Running: 73 reqs, Waiting: 1279 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:47:17 [loggers.py:127] Engine 000: Avg prompt throughput: 30599.5 tokens/s, Avg generation throughput: 149.7 tokens/s, Running: 73 reqs, Waiting: 1127 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.2%
+INFO 05-19 19:47:27 [loggers.py:127] Engine 000: Avg prompt throughput: 30825.6 tokens/s, Avg generation throughput: 150.2 tokens/s, Running: 74 reqs, Waiting: 974 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.4%
+INFO 05-19 19:47:37 [loggers.py:127] Engine 000: Avg prompt throughput: 30848.7 tokens/s, Avg generation throughput: 150.6 tokens/s, Running: 74 reqs, Waiting: 821 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.5%
+INFO 05-19 19:47:47 [loggers.py:127] Engine 000: Avg prompt throughput: 30668.5 tokens/s, Avg generation throughput: 150.5 tokens/s, Running: 73 reqs, Waiting: 669 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.6%
+INFO 05-19 19:47:58 [loggers.py:127] Engine 000: Avg prompt throughput: 30612.5 tokens/s, Avg generation throughput: 149.8 tokens/s, Running: 73 reqs, Waiting: 517 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.4%
+INFO 05-19 19:48:08 [loggers.py:127] Engine 000: Avg prompt throughput: 30612.8 tokens/s, Avg generation throughput: 149.4 tokens/s, Running: 73 reqs, Waiting: 365 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.5%
+INFO 05-19 19:48:18 [loggers.py:127] Engine 000: Avg prompt throughput: 30664.8 tokens/s, Avg generation throughput: 150.0 tokens/s, Running: 73 reqs, Waiting: 213 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.5%
+INFO 05-19 19:48:28 [loggers.py:127] Engine 000: Avg prompt throughput: 30642.4 tokens/s, Avg generation throughput: 149.5 tokens/s, Running: 74 reqs, Waiting: 61 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.5%
+[1;36m(Worker_TP0 pid=3922377)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP0 pid=3922377)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP1 pid=3922378)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP2 pid=3922379)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP1 pid=3922378)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP2 pid=3922379)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP3 pid=3922380)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP4 pid=3922381)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP3 pid=3922380)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP4 pid=3922381)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP5 pid=3922382)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP6 pid=3922383)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP7 pid=3922384)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP5 pid=3922382)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP6 pid=3922383)[0;0m INFO 05-19 19:48:32 [multiproc_executor.py:599] WorkerProc shutting down.
+Throughput: 14.97 requests/s, 30782.60 total tokens/s, 149.73 output tokens/s
+Total num prompt tokens:  4091754
+Total num output tokens:  20000
+Processing FP8+CompilationConfig | Input Length: 4096
+INFO 05-19 19:49:06 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 05-19 19:49:10 [datasets.py:507] Sampling input_len from [4095, 4095] and output_len from [10, 10]
+INFO 05-19 19:49:28 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'compilation_config': {"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":null,"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":null,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":null,"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":null,"local_cache_dir":null}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 05-19 19:49:28 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 05-19 19:49:28 [model.py:1510] Using max model len 131072
+INFO 05-19 19:49:28 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-19 19:49:31 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:49:34 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:49:34 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m WARNING 05-19 19:49:34 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:49:34 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_17581af2'), local_subscribe_addr='ipc:///tmp/e278fc31-1719-4a70-a69d-dbf1b3db5bbe', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:49:37 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:49:37 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:49:38 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:49:38 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:49:38 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:49:38 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:49:38 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:49:38 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:49:51 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_15ce35ad'), local_subscribe_addr='ipc:///tmp/53b85387-2252-487e-adf4-5b3beb14ae68', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:49:51 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_1d9682da'), local_subscribe_addr='ipc:///tmp/62e29aff-6e6d-485c-9174-37d0cc77b2bb', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:49:51 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_3f883ccc'), local_subscribe_addr='ipc:///tmp/b8a9299d-f71f-4bd3-b4c5-e864b0899e1e', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:49:51 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_4452a0a5'), local_subscribe_addr='ipc:///tmp/bd2d5ac6-f17a-4521-8a3d-b21ccf70da32', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:49:51 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_7a69cd30'), local_subscribe_addr='ipc:///tmp/c91e529a-b472-40c7-9479-bfc1cd2e99c0', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:49:51 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_9d9b4d4a'), local_subscribe_addr='ipc:///tmp/eff30a49-d4d7-463f-8bcb-a03513ed9818', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:49:51 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_728ae21c'), local_subscribe_addr='ipc:///tmp/a0ff4ca6-ceee-4d00-90ef-91669b115b24', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:49:51 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_c8846782'), local_subscribe_addr='ipc:///tmp/a47783d4-e264-4c66-9e86-00ac46f4442b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:49:53 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:53 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:53 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:53 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:53 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:53 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:53 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:53 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:53 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:53 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:53 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:53 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:53 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:53 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:53 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:53 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:57 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:49:57 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:49:57 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:49:57 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:49:57 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:49:57 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:49:57 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:49:57 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:49:57 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_ef657533'), local_subscribe_addr='ipc:///tmp/65e6aff4-28c1-409c-abd3-b0696c2f7652', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:49:57 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:57 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:57 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:57 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:57 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:57 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:57 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:57 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:57 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:57 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:57 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:57 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:57 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:57 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:49:57 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:49:57 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:50:00 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 05-19 19:50:00 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+INFO 05-19 19:50:00 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 05-19 19:50:00 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 05-19 19:50:00 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 05-19 19:50:00 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 05-19 19:50:00 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 05-19 19:50:00 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 05-19 19:50:00 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:50:00 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:50:00 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:50:00 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:50:00 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:50:00 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:50:00 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:50:00 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(Worker_TP7 pid=3928710)[0;0m INFO 05-19 19:50:00 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP5 pid=3928708)[0;0m INFO 05-19 19:50:00 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP4 pid=3928707)[0;0m INFO 05-19 19:50:00 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP6 pid=3928709)[0;0m INFO 05-19 19:50:00 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP3 pid=3928706)[0;0m INFO 05-19 19:50:00 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP1 pid=3928703)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP2 pid=3928704)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP7 pid=3928710)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP5 pid=3928708)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP0 pid=3928702)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP4 pid=3928707)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP6 pid=3928709)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP7 pid=3928710)[0;0m INFO 05-19 19:50:01 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP5 pid=3928708)[0;0m INFO 05-19 19:50:01 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP3 pid=3928706)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP4 pid=3928707)[0;0m INFO 05-19 19:50:01 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP1 pid=3928703)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP6 pid=3928709)[0;0m INFO 05-19 19:50:01 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP3 pid=3928706)[0;0m INFO 05-19 19:50:01 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP2 pid=3928704)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP1 pid=3928703)[0;0m INFO 05-19 19:50:01 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=3928702)[0;0m INFO 05-19 19:50:01 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP2 pid=3928704)[0;0m INFO 05-19 19:50:01 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=3928702)[0;0m INFO 05-19 19:50:01 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP7 pid=3928710)[0;0m INFO 05-19 19:50:11 [default_loader.py:267] Loading weights took 10.03 seconds
+[1;36m(Worker_TP5 pid=3928708)[0;0m INFO 05-19 19:50:11 [default_loader.py:267] Loading weights took 10.32 seconds
+[1;36m(Worker_TP7 pid=3928710)[0;0m INFO 05-19 19:50:12 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 10.493490 seconds
+[1;36m(Worker_TP5 pid=3928708)[0;0m INFO 05-19 19:50:12 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 10.826532 seconds
+[1;36m(Worker_TP4 pid=3928707)[0;0m INFO 05-19 19:50:13 [default_loader.py:267] Loading weights took 11.47 seconds
+[1;36m(Worker_TP4 pid=3928707)[0;0m INFO 05-19 19:50:13 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 11.985976 seconds
+[1;36m(Worker_TP1 pid=3928703)[0;0m INFO 05-19 19:50:14 [default_loader.py:267] Loading weights took 12.73 seconds
+[1;36m(Worker_TP6 pid=3928709)[0;0m INFO 05-19 19:50:15 [default_loader.py:267] Loading weights took 13.22 seconds
+[1;36m(Worker_TP1 pid=3928703)[0;0m INFO 05-19 19:50:15 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 13.437211 seconds
+[1;36m(Worker_TP6 pid=3928709)[0;0m INFO 05-19 19:50:15 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 13.988860 seconds
+[1;36m(Worker_TP3 pid=3928706)[0;0m INFO 05-19 19:50:17 [default_loader.py:267] Loading weights took 15.40 seconds
+[1;36m(Worker_TP2 pid=3928704)[0;0m INFO 05-19 19:50:17 [default_loader.py:267] Loading weights took 15.43 seconds
+[1;36m(Worker_TP0 pid=3928702)[0;0m INFO 05-19 19:50:17 [default_loader.py:267] Loading weights took 15.74 seconds
+[1;36m(Worker_TP3 pid=3928706)[0;0m INFO 05-19 19:50:17 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 16.172762 seconds
+[1;36m(Worker_TP2 pid=3928704)[0;0m INFO 05-19 19:50:17 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 16.083894 seconds
+[1;36m(Worker_TP0 pid=3928702)[0;0m INFO 05-19 19:50:18 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 16.343582 seconds
+[1;36m(Worker_TP7 pid=3928710)[0;0m INFO 05-19 19:50:33 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP0 pid=3928702)[0;0m INFO 05-19 19:50:33 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP2 pid=3928704)[0;0m INFO 05-19 19:50:33 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP5 pid=3928708)[0;0m INFO 05-19 19:50:34 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP3 pid=3928706)[0;0m INFO 05-19 19:50:34 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP4 pid=3928707)[0;0m INFO 05-19 19:50:34 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP6 pid=3928709)[0;0m INFO 05-19 19:50:34 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP1 pid=3928703)[0;0m INFO 05-19 19:50:34 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(Worker_TP0 pid=3928702)[0;0m WARNING 05-19 19:50:35 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP2 pid=3928704)[0;0m WARNING 05-19 19:50:35 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP7 pid=3928710)[0;0m WARNING 05-19 19:50:35 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP5 pid=3928708)[0;0m WARNING 05-19 19:50:35 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP3 pid=3928706)[0;0m WARNING 05-19 19:50:35 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP0 pid=3928702)[0;0m WARNING 05-19 19:50:35 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP1 pid=3928703)[0;0m WARNING 05-19 19:50:35 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP2 pid=3928704)[0;0m WARNING 05-19 19:50:35 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP6 pid=3928709)[0;0m WARNING 05-19 19:50:35 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP7 pid=3928710)[0;0m WARNING 05-19 19:50:35 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP4 pid=3928707)[0;0m WARNING 05-19 19:50:35 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP5 pid=3928708)[0;0m WARNING 05-19 19:50:35 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP3 pid=3928706)[0;0m WARNING 05-19 19:50:35 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP1 pid=3928703)[0;0m WARNING 05-19 19:50:35 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP6 pid=3928709)[0;0m WARNING 05-19 19:50:35 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP4 pid=3928707)[0;0m WARNING 05-19 19:50:35 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(EngineCore_DP0 pid=3928522)[0;0m INFO 05-19 19:50:35 [core.py:210] init engine (profile, create kv cache, warmup model) took 17.56 seconds
+INFO 05-19 19:50:36 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 97959
+INFO 05-19 19:50:36 [llm.py:306] Supported_tasks: ['generate']
+INFO 05-19 19:51:00 [loggers.py:127] Engine 000: Avg prompt throughput: 29605.0 tokens/s, Avg generation throughput: 64.9 tokens/s, Running: 37 reqs, Waiting: 1823 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:51:10 [loggers.py:127] Engine 000: Avg prompt throughput: 30247.4 tokens/s, Avg generation throughput: 73.9 tokens/s, Running: 37 reqs, Waiting: 1747 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:51:21 [loggers.py:127] Engine 000: Avg prompt throughput: 30192.0 tokens/s, Avg generation throughput: 73.7 tokens/s, Running: 37 reqs, Waiting: 1671 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:51:31 [loggers.py:127] Engine 000: Avg prompt throughput: 30508.3 tokens/s, Avg generation throughput: 74.5 tokens/s, Running: 37 reqs, Waiting: 1594 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.2%
+INFO 05-19 19:51:41 [loggers.py:127] Engine 000: Avg prompt throughput: 30536.8 tokens/s, Avg generation throughput: 74.4 tokens/s, Running: 38 reqs, Waiting: 1517 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.4%
+INFO 05-19 19:51:52 [loggers.py:127] Engine 000: Avg prompt throughput: 29759.0 tokens/s, Avg generation throughput: 73.6 tokens/s, Running: 36 reqs, Waiting: 1442 reqs, GPU KV cache usage: 9.4%, Prefix cache hit rate: 0.4%
+INFO 05-19 19:52:02 [loggers.py:127] Engine 000: Avg prompt throughput: 30174.6 tokens/s, Avg generation throughput: 73.0 tokens/s, Running: 37 reqs, Waiting: 1366 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:52:12 [loggers.py:127] Engine 000: Avg prompt throughput: 30154.6 tokens/s, Avg generation throughput: 73.7 tokens/s, Running: 37 reqs, Waiting: 1290 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:52:23 [loggers.py:127] Engine 000: Avg prompt throughput: 30155.0 tokens/s, Avg generation throughput: 73.6 tokens/s, Running: 37 reqs, Waiting: 1214 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:52:33 [loggers.py:127] Engine 000: Avg prompt throughput: 30123.6 tokens/s, Avg generation throughput: 73.6 tokens/s, Running: 37 reqs, Waiting: 1138 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.2%
+INFO 05-19 19:52:43 [loggers.py:127] Engine 000: Avg prompt throughput: 30146.6 tokens/s, Avg generation throughput: 73.6 tokens/s, Running: 37 reqs, Waiting: 1062 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.2%
+INFO 05-19 19:52:54 [loggers.py:127] Engine 000: Avg prompt throughput: 30950.0 tokens/s, Avg generation throughput: 75.4 tokens/s, Running: 38 reqs, Waiting: 984 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.4%
+INFO 05-19 19:53:04 [loggers.py:127] Engine 000: Avg prompt throughput: 30145.6 tokens/s, Avg generation throughput: 73.8 tokens/s, Running: 37 reqs, Waiting: 908 reqs, GPU KV cache usage: 9.4%, Prefix cache hit rate: 0.4%
+INFO 05-19 19:53:14 [loggers.py:127] Engine 000: Avg prompt throughput: 30173.6 tokens/s, Avg generation throughput: 72.9 tokens/s, Running: 38 reqs, Waiting: 832 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.5%
+INFO 05-19 19:53:25 [loggers.py:127] Engine 000: Avg prompt throughput: 30142.5 tokens/s, Avg generation throughput: 74.4 tokens/s, Running: 37 reqs, Waiting: 756 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.5%
+INFO 05-19 19:53:35 [loggers.py:127] Engine 000: Avg prompt throughput: 30136.4 tokens/s, Avg generation throughput: 73.6 tokens/s, Running: 37 reqs, Waiting: 680 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.5%
+INFO 05-19 19:53:45 [loggers.py:127] Engine 000: Avg prompt throughput: 30148.6 tokens/s, Avg generation throughput: 73.6 tokens/s, Running: 37 reqs, Waiting: 604 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.4%
+INFO 05-19 19:53:56 [loggers.py:127] Engine 000: Avg prompt throughput: 30146.6 tokens/s, Avg generation throughput: 73.6 tokens/s, Running: 37 reqs, Waiting: 528 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:54:06 [loggers.py:127] Engine 000: Avg prompt throughput: 30106.8 tokens/s, Avg generation throughput: 73.6 tokens/s, Running: 37 reqs, Waiting: 452 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:54:16 [loggers.py:127] Engine 000: Avg prompt throughput: 30112.3 tokens/s, Avg generation throughput: 73.5 tokens/s, Running: 37 reqs, Waiting: 376 reqs, GPU KV cache usage: 9.4%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:54:27 [loggers.py:127] Engine 000: Avg prompt throughput: 29729.9 tokens/s, Avg generation throughput: 72.6 tokens/s, Running: 37 reqs, Waiting: 301 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:54:37 [loggers.py:127] Engine 000: Avg prompt throughput: 30122.5 tokens/s, Avg generation throughput: 73.5 tokens/s, Running: 37 reqs, Waiting: 225 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:54:47 [loggers.py:127] Engine 000: Avg prompt throughput: 30110.4 tokens/s, Avg generation throughput: 73.5 tokens/s, Running: 37 reqs, Waiting: 149 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.3%
+INFO 05-19 19:54:58 [loggers.py:127] Engine 000: Avg prompt throughput: 30520.6 tokens/s, Avg generation throughput: 74.5 tokens/s, Running: 37 reqs, Waiting: 72 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.4%
+[1;36m(Worker_TP0 pid=3928702)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP0 pid=3928702)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP1 pid=3928703)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP2 pid=3928704)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP2 pid=3928704)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP1 pid=3928703)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP3 pid=3928706)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP4 pid=3928707)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP5 pid=3928708)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP5 pid=3928708)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP3 pid=3928706)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP4 pid=3928707)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP6 pid=3928709)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP7 pid=3928710)[0;0m INFO 05-19 19:55:08 [multiproc_executor.py:558] Parent process exited, terminating worker
+Throughput: 7.37 requests/s, 30243.94 total tokens/s, 73.68 output tokens/s
+Total num prompt tokens:  8189269
+Total num output tokens:  20000
+Processing FP8+CompilationConfig | Input Length: 8192
+INFO 05-19 19:55:41 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 05-19 19:55:45 [datasets.py:507] Sampling input_len from [8191, 8191] and output_len from [10, 10]
+INFO 05-19 19:56:22 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'compilation_config': {"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":null,"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":null,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":null,"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":null,"local_cache_dir":null}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 05-19 19:56:22 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 05-19 19:56:22 [model.py:1510] Using max model len 131072
+INFO 05-19 19:56:22 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-19 19:56:25 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:56:28 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:56:28 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":2,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":[],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m WARNING 05-19 19:56:28 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:56:28 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_a14af2c8'), local_subscribe_addr='ipc:///tmp/7c91c5ee-24e8-47fe-9178-6c95ab2b6496', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:56:31 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:56:31 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:56:31 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:56:31 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:56:31 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:56:31 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:56:31 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:56:31 [__init__.py:216] Automatically detected platform cuda.
+INFO 05-19 19:56:44 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_1b313006'), local_subscribe_addr='ipc:///tmp/2bc389c9-02d6-4395-9818-d69082324642', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:56:44 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_c7f7a68c'), local_subscribe_addr='ipc:///tmp/af382c25-c307-4386-b760-332fac3571ae', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:56:44 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_ddda8ba1'), local_subscribe_addr='ipc:///tmp/fa13ac20-2e41-4532-bd1a-43912c5d2821', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:56:44 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_c6d53364'), local_subscribe_addr='ipc:///tmp/a803c3f4-91ad-44c4-92ec-4419d3303980', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:56:44 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_5f716ee8'), local_subscribe_addr='ipc:///tmp/9dd44470-0fb9-47aa-a204-3d701b7c7025', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:56:44 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_5f30d1fa'), local_subscribe_addr='ipc:///tmp/69530383-f418-4801-86bd-6a18c5494847', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:56:44 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_d6db9a12'), local_subscribe_addr='ipc:///tmp/3f9eb971-e190-4514-8ac7-96ae82f1aab6', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 05-19 19:56:44 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_83f4f6f0'), local_subscribe_addr='ipc:///tmp/ad7dedea-2d16-4621-9519-19a5a3775c3e', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:56:46 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:46 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:46 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:46 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:46 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:46 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:46 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:46 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:46 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:46 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:46 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:46 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:46 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:46 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:46 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:46 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:50 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:56:50 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:56:50 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:56:50 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:56:50 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:56:50 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:56:50 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:56:50 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 05-19 19:56:50 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_1ec99369'), local_subscribe_addr='ipc:///tmp/e6e995b0-ddab-4595-9662-d56fbf03fd16', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:56:50 [__init__.py:1384] Found nccl from library libnccl.so.2
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 05-19 19:56:50 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:50 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:50 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:50 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:50 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:50 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:50 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:50 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:50 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:50 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:50 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 05-19 19:56:50 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:50 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:50 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:50 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 05-19 19:56:53 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 05-19 19:56:53 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 05-19 19:56:53 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 05-19 19:56:53 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 05-19 19:56:53 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 05-19 19:56:53 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 05-19 19:56:53 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 05-19 19:56:53 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+INFO 05-19 19:56:53 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:56:53 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:56:53 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:56:53 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:56:53 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:56:53 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:56:53 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+INFO 05-19 19:56:53 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(Worker_TP3 pid=3938283)[0;0m INFO 05-19 19:56:53 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP5 pid=3938285)[0;0m INFO 05-19 19:56:53 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP4 pid=3938284)[0;0m INFO 05-19 19:56:53 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP2 pid=3938281)[0;0m INFO 05-19 19:56:53 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP6 pid=3938286)[0;0m INFO 05-19 19:56:53 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP1 pid=3938280)[0;0m INFO 05-19 19:56:53 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP0 pid=3938279)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP7 pid=3938287)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(Worker_TP3 pid=3938283)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP5 pid=3938285)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP2 pid=3938281)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP6 pid=3938286)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP4 pid=3938284)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP1 pid=3938280)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP3 pid=3938283)[0;0m INFO 05-19 19:56:54 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP7 pid=3938287)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP5 pid=3938285)[0;0m INFO 05-19 19:56:54 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP2 pid=3938281)[0;0m INFO 05-19 19:56:54 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP6 pid=3938286)[0;0m INFO 05-19 19:56:54 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=3938279)[0;0m INFO 05-19 19:56:54 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(Worker_TP4 pid=3938284)[0;0m INFO 05-19 19:56:54 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP1 pid=3938280)[0;0m INFO 05-19 19:56:54 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP7 pid=3938287)[0;0m INFO 05-19 19:56:54 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP0 pid=3938279)[0;0m INFO 05-19 19:56:54 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(Worker_TP3 pid=3938283)[0;0m INFO 05-19 19:57:05 [default_loader.py:267] Loading weights took 11.31 seconds
+[1;36m(Worker_TP3 pid=3938283)[0;0m INFO 05-19 19:57:06 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 11.893228 seconds
+[1;36m(Worker_TP5 pid=3938285)[0;0m INFO 05-19 19:57:07 [default_loader.py:267] Loading weights took 12.41 seconds
+[1;36m(Worker_TP5 pid=3938285)[0;0m INFO 05-19 19:57:07 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 13.021250 seconds
+[1;36m(Worker_TP2 pid=3938281)[0;0m INFO 05-19 19:57:07 [default_loader.py:267] Loading weights took 13.25 seconds
+[1;36m(Worker_TP2 pid=3938281)[0;0m INFO 05-19 19:57:08 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 13.873453 seconds
+[1;36m(Worker_TP6 pid=3938286)[0;0m INFO 05-19 19:57:08 [default_loader.py:267] Loading weights took 14.10 seconds
+[1;36m(Worker_TP1 pid=3938280)[0;0m INFO 05-19 19:57:09 [default_loader.py:267] Loading weights took 14.46 seconds
+[1;36m(Worker_TP6 pid=3938286)[0;0m INFO 05-19 19:57:09 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 14.720341 seconds
+[1;36m(Worker_TP1 pid=3938280)[0;0m INFO 05-19 19:57:09 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 15.069331 seconds
+[1;36m(Worker_TP7 pid=3938287)[0;0m INFO 05-19 19:57:12 [default_loader.py:267] Loading weights took 17.69 seconds
+[1;36m(Worker_TP0 pid=3938279)[0;0m INFO 05-19 19:57:12 [default_loader.py:267] Loading weights took 17.77 seconds
+[1;36m(Worker_TP4 pid=3938284)[0;0m INFO 05-19 19:57:12 [default_loader.py:267] Loading weights took 17.84 seconds
+[1;36m(Worker_TP7 pid=3938287)[0;0m INFO 05-19 19:57:12 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 18.290127 seconds
+[1;36m(Worker_TP0 pid=3938279)[0;0m INFO 05-19 19:57:13 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 18.344788 seconds
+[1;36m(Worker_TP4 pid=3938284)[0;0m INFO 05-19 19:57:13 [gpu_model_runner.py:2653] Model loading took 8.4921 GiB and 18.467436 seconds
+[1;36m(Worker_TP1 pid=3938280)[0;0m INFO 05-19 19:57:28 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP2 pid=3938281)[0;0m INFO 05-19 19:57:28 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP3 pid=3938283)[0;0m INFO 05-19 19:57:28 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP7 pid=3938287)[0;0m INFO 05-19 19:57:29 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP6 pid=3938286)[0;0m INFO 05-19 19:57:29 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP0 pid=3938279)[0;0m INFO 05-19 19:57:29 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP4 pid=3938284)[0;0m INFO 05-19 19:57:29 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(Worker_TP5 pid=3938285)[0;0m INFO 05-19 19:57:29 [gpu_worker.py:298] Available KV cache memory: 59.79 GiB
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1087] GPU KV cache size: 1,567,344 tokens
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:30 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 11.96x
+[1;36m(Worker_TP1 pid=3938280)[0;0m WARNING 05-19 19:57:30 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP2 pid=3938281)[0;0m WARNING 05-19 19:57:30 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP6 pid=3938286)[0;0m WARNING 05-19 19:57:30 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP0 pid=3938279)[0;0m WARNING 05-19 19:57:30 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP3 pid=3938283)[0;0m WARNING 05-19 19:57:30 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP5 pid=3938285)[0;0m WARNING 05-19 19:57:30 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP4 pid=3938284)[0;0m WARNING 05-19 19:57:30 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP2 pid=3938281)[0;0m WARNING 05-19 19:57:30 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP1 pid=3938280)[0;0m WARNING 05-19 19:57:30 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP7 pid=3938287)[0;0m WARNING 05-19 19:57:30 [gpu_model_runner.py:3407] Skipping CUDA graph capture. To turn on CUDA graph capture, ensure `cudagraph_mode` was not manually set to `NONE`
+[1;36m(Worker_TP0 pid=3938279)[0;0m WARNING 05-19 19:57:30 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP6 pid=3938286)[0;0m WARNING 05-19 19:57:30 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP3 pid=3938283)[0;0m WARNING 05-19 19:57:30 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP4 pid=3938284)[0;0m WARNING 05-19 19:57:30 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP5 pid=3938285)[0;0m WARNING 05-19 19:57:30 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(Worker_TP7 pid=3938287)[0;0m WARNING 05-19 19:57:30 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(EngineCore_DP0 pid=3938104)[0;0m INFO 05-19 19:57:31 [core.py:210] init engine (profile, create kv cache, warmup model) took 17.92 seconds
+INFO 05-19 19:57:31 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 97959
+INFO 05-19 19:57:31 [llm.py:306] Supported_tasks: ['generate']
+INFO 05-19 19:58:11 [loggers.py:127] Engine 000: Avg prompt throughput: 28704.1 tokens/s, Avg generation throughput: 32.8 tokens/s, Running: 19 reqs, Waiting: 1861 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:58:21 [loggers.py:127] Engine 000: Avg prompt throughput: 29174.9 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1825 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:58:31 [loggers.py:127] Engine 000: Avg prompt throughput: 29166.5 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1789 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:58:41 [loggers.py:127] Engine 000: Avg prompt throughput: 29164.3 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1753 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:58:51 [loggers.py:127] Engine 000: Avg prompt throughput: 29166.2 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1717 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:59:01 [loggers.py:127] Engine 000: Avg prompt throughput: 29154.6 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1681 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:59:11 [loggers.py:127] Engine 000: Avg prompt throughput: 29125.6 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1645 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:59:21 [loggers.py:127] Engine 000: Avg prompt throughput: 29134.9 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1609 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:59:31 [loggers.py:127] Engine 000: Avg prompt throughput: 29137.4 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1573 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:59:42 [loggers.py:127] Engine 000: Avg prompt throughput: 29116.7 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1537 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.0%
+INFO 05-19 19:59:52 [loggers.py:127] Engine 000: Avg prompt throughput: 29116.8 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1501 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:00:02 [loggers.py:127] Engine 000: Avg prompt throughput: 29106.2 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1465 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:00:12 [loggers.py:127] Engine 000: Avg prompt throughput: 29107.5 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1429 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:00:22 [loggers.py:127] Engine 000: Avg prompt throughput: 29110.7 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1393 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:00:32 [loggers.py:127] Engine 000: Avg prompt throughput: 29114.6 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1357 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:00:42 [loggers.py:127] Engine 000: Avg prompt throughput: 29110.7 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1321 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:00:53 [loggers.py:127] Engine 000: Avg prompt throughput: 29117.4 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1285 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:01:03 [loggers.py:127] Engine 000: Avg prompt throughput: 29114.0 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1249 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:01:13 [loggers.py:127] Engine 000: Avg prompt throughput: 29115.8 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 1213 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:01:23 [loggers.py:127] Engine 000: Avg prompt throughput: 29127.8 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1177 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:01:33 [loggers.py:127] Engine 000: Avg prompt throughput: 29124.4 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1141 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:01:43 [loggers.py:127] Engine 000: Avg prompt throughput: 29152.0 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 1105 reqs, GPU KV cache usage: 9.4%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:01:53 [loggers.py:127] Engine 000: Avg prompt throughput: 28351.7 tokens/s, Avg generation throughput: 35.1 tokens/s, Running: 18 reqs, Waiting: 1070 reqs, GPU KV cache usage: 9.4%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:02:03 [loggers.py:127] Engine 000: Avg prompt throughput: 29166.5 tokens/s, Avg generation throughput: 35.1 tokens/s, Running: 19 reqs, Waiting: 1034 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:02:13 [loggers.py:127] Engine 000: Avg prompt throughput: 29143.7 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 998 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:02:24 [loggers.py:127] Engine 000: Avg prompt throughput: 29159.5 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 962 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:02:34 [loggers.py:127] Engine 000: Avg prompt throughput: 29147.3 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 926 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:02:44 [loggers.py:127] Engine 000: Avg prompt throughput: 29144.4 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 890 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:02:54 [loggers.py:127] Engine 000: Avg prompt throughput: 29133.4 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 854 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.0%
+INFO 05-19 20:03:04 [loggers.py:127] Engine 000: Avg prompt throughput: 29921.5 tokens/s, Avg generation throughput: 36.5 tokens/s, Running: 19 reqs, Waiting: 817 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:03:14 [loggers.py:127] Engine 000: Avg prompt throughput: 29121.5 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 781 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:03:24 [loggers.py:127] Engine 000: Avg prompt throughput: 29141.5 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 745 reqs, GPU KV cache usage: 9.8%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:03:34 [loggers.py:127] Engine 000: Avg prompt throughput: 29124.1 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 709 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:03:45 [loggers.py:127] Engine 000: Avg prompt throughput: 29125.0 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 673 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:03:55 [loggers.py:127] Engine 000: Avg prompt throughput: 29129.6 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 637 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:04:05 [loggers.py:127] Engine 000: Avg prompt throughput: 29126.7 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 601 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:04:15 [loggers.py:127] Engine 000: Avg prompt throughput: 29139.8 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 565 reqs, GPU KV cache usage: 9.7%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:04:25 [loggers.py:127] Engine 000: Avg prompt throughput: 29131.8 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 529 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:04:35 [loggers.py:127] Engine 000: Avg prompt throughput: 29117.8 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 493 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:04:45 [loggers.py:127] Engine 000: Avg prompt throughput: 29140.7 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 457 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:04:55 [loggers.py:127] Engine 000: Avg prompt throughput: 29118.9 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 19 reqs, Waiting: 421 reqs, GPU KV cache usage: 9.6%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:05:06 [loggers.py:127] Engine 000: Avg prompt throughput: 29157.7 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 385 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:05:16 [loggers.py:127] Engine 000: Avg prompt throughput: 29140.9 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 349 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:05:26 [loggers.py:127] Engine 000: Avg prompt throughput: 29142.4 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 313 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:05:36 [loggers.py:127] Engine 000: Avg prompt throughput: 29169.4 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 277 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:05:46 [loggers.py:127] Engine 000: Avg prompt throughput: 29173.8 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 241 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:05:56 [loggers.py:127] Engine 000: Avg prompt throughput: 29184.2 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 205 reqs, GPU KV cache usage: 9.4%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:06:06 [loggers.py:127] Engine 000: Avg prompt throughput: 28357.3 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 18 reqs, Waiting: 170 reqs, GPU KV cache usage: 9.4%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:06:16 [loggers.py:127] Engine 000: Avg prompt throughput: 29205.3 tokens/s, Avg generation throughput: 34.8 tokens/s, Running: 19 reqs, Waiting: 134 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.1%
+INFO 05-19 20:06:26 [loggers.py:127] Engine 000: Avg prompt throughput: 30007.7 tokens/s, Avg generation throughput: 36.6 tokens/s, Running: 19 reqs, Waiting: 97 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.2%
+INFO 05-19 20:06:37 [loggers.py:127] Engine 000: Avg prompt throughput: 29202.8 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 61 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.2%
+INFO 05-19 20:06:47 [loggers.py:127] Engine 000: Avg prompt throughput: 29176.8 tokens/s, Avg generation throughput: 35.6 tokens/s, Running: 19 reqs, Waiting: 25 reqs, GPU KV cache usage: 9.9%, Prefix cache hit rate: 0.2%
+[1;36m(Worker_TP0 pid=3938279)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP0 pid=3938279)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP1 pid=3938280)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP1 pid=3938280)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP2 pid=3938281)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP2 pid=3938281)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP3 pid=3938283)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP4 pid=3938284)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP4 pid=3938284)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP3 pid=3938283)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:599] WorkerProc shutting down.
+[1;36m(Worker_TP5 pid=3938285)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP7 pid=3938287)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(Worker_TP6 pid=3938286)[0;0m INFO 05-19 20:06:54 [multiproc_executor.py:558] Parent process exited, terminating worker
+Throughput: 3.56 requests/s, 29164.85 total tokens/s, 35.56 output tokens/s
+Total num prompt tokens:  16383995
+Total num output tokens:  20000
+Job finished

@@ -1,0 +1,662 @@
+=== Starting BF16 Benchmark ===
+Benchmarking 70B | Max Seqs: 256
+INFO 01-10 15:58:39 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-10 15:58:42 [datasets.py:507] Sampling input_len from [2047, 2047] and output_len from [10, 10]
+INFO 01-10 15:58:52 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'gpu_memory_utilization': 0.98, 'max_num_seqs': 256, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 01-10 15:58:52 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-10 15:58:52 [model.py:1510] Using max model len 131072
+INFO 01-10 15:58:52 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-10 15:58:55 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m INFO 01-10 15:58:58 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m INFO 01-10 15:58:58 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m WARNING 01-10 15:58:58 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m INFO 01-10 15:58:58 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_38157258'), local_subscribe_addr='ipc:///tmp/04a4bca6-e7bb-4d2a-bb1f-373268c51a91', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 15:59:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 15:59:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 15:59:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 15:59:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 15:59:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 15:59:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 15:59:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 15:59:01 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 15:59:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_38e451a3'), local_subscribe_addr='ipc:///tmp/b30079a2-0fb6-41de-bbed-0be9f7b57663', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 15:59:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_4e0e0793'), local_subscribe_addr='ipc:///tmp/493a2745-850d-4cfc-8de0-573c534dd71e', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 15:59:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_248af918'), local_subscribe_addr='ipc:///tmp/17fc6264-0232-467b-8575-7f78e7eecfea', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 15:59:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_43353693'), local_subscribe_addr='ipc:///tmp/bb486db6-2ce3-47a0-a381-31a2e080f79e', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 15:59:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_5f24e894'), local_subscribe_addr='ipc:///tmp/7ca1f52b-f12f-4336-a4d6-26d89913bc9a', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 15:59:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_a362e433'), local_subscribe_addr='ipc:///tmp/c95d58d1-92ed-49c2-9b20-0dbcec5c4bbc', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 15:59:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_8f1e0e57'), local_subscribe_addr='ipc:///tmp/4e2d3678-1a46-4502-91d2-e4a8707ff656', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 15:59:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_fbb437ad'), local_subscribe_addr='ipc:///tmp/50579fd9-0f31-41ea-8109-dd4f7ddb61ba', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 15:59:15 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:15 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:15 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:15 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:15 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:15 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:15 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:15 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:15 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:15 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:15 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:15 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:15 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:15 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:15 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:15 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:19 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 15:59:19 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 15:59:19 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 15:59:19 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 15:59:19 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 15:59:19 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 15:59:19 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 15:59:19 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 15:59:19 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_67879c84'), local_subscribe_addr='ipc:///tmp/bb2afb0b-bfe3-4983-97a1-b98eb59824a3', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 15:59:19 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:19 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:19 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:19 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:19 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:19 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:19 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:19 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:19 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:19 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:19 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:19 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:19 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 15:59:19 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:19 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:19 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 15:59:21 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 01-10 15:59:21 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 01-10 15:59:21 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+INFO 01-10 15:59:21 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 01-10 15:59:21 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 01-10 15:59:21 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 01-10 15:59:21 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 01-10 15:59:21 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+ERROR 01-10 15:59:22 [multiproc_executor.py:597] WorkerProc failed to start.
+ERROR 01-10 15:59:22 [multiproc_executor.py:597] Traceback (most recent call last):
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 571, in worker_main
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]     worker = WorkerProc(*args, **kwargs)
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 430, in __init__
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]     self.worker.init_device()
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/worker/worker_base.py", line 259, in init_device
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]     self.worker.init_device()  # type: ignore
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 187, in init_device
+ERROR 01-10 15:59:22 [multiproc_executor.py:597]     raise ValueError(
+ERROR 01-10 15:59:22 [multiproc_executor.py:597] ValueError: Free memory on device (77.12/79.11 GiB) on startup is less than desired GPU memory utilization (0.98, 77.53 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+INFO 01-10 15:59:22 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 15:59:22 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 15:59:22 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 15:59:22 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 15:59:22 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 15:59:22 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 15:59:22 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 15:59:22 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708] EngineCore failed to start.
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708] Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 699, in run_engine_core
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]     engine_core = EngineCoreProc(*args, **kwargs)
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 498, in __init__
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]     super().__init__(vllm_config, executor_class, log_stats,
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 83, in __init__
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]     self.model_executor = executor_class(vllm_config)
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/executor/executor_base.py", line 54, in __init__
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]     self._init_executor()
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 106, in _init_executor
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 509, in wait_for_ready
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708]     raise e from None
+[1;36m(EngineCore_DP0 pid=4153764)[0;0m ERROR 01-10 15:59:25 [core.py:708] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Benchmarking 70B | Max Seqs: 512
+INFO 01-10 15:59:56 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-10 15:59:59 [datasets.py:507] Sampling input_len from [2047, 2047] and output_len from [10, 10]
+INFO 01-10 16:00:08 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'gpu_memory_utilization': 0.98, 'max_num_seqs': 512, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 01-10 16:00:08 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-10 16:00:08 [model.py:1510] Using max model len 131072
+INFO 01-10 16:00:09 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-10 16:00:11 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m INFO 01-10 16:00:14 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m INFO 01-10 16:00:14 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m WARNING 01-10 16:00:14 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m INFO 01-10 16:00:14 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_852cca15'), local_subscribe_addr='ipc:///tmp/e8a6a5e1-47c6-4684-89f6-38fcbc17d29b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:00:17 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:00:17 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:00:17 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:00:17 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:00:18 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:00:18 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:00:18 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:00:18 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:00:29 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_bc01d054'), local_subscribe_addr='ipc:///tmp/612ddab2-c997-4cc8-9454-0fe01e4436cb', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:00:30 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_df7eabc6'), local_subscribe_addr='ipc:///tmp/c9ba5d36-cea4-4585-9e75-d4c1f0923549', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:00:30 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_4b40d918'), local_subscribe_addr='ipc:///tmp/164453cd-49c3-4760-86f6-b502efca6418', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:00:30 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_71217d8f'), local_subscribe_addr='ipc:///tmp/f044b55d-c2d3-483b-ab67-128d4d4bc034', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:00:30 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_db1374ed'), local_subscribe_addr='ipc:///tmp/31f8373c-e03e-4211-a325-751de937d580', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:00:30 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_65811981'), local_subscribe_addr='ipc:///tmp/09d450ed-93d4-45bd-b9d9-464694f6df90', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:00:30 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_35ead63f'), local_subscribe_addr='ipc:///tmp/d7e46260-00f4-45e7-b817-67950144173b', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:00:30 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_a0efe900'), local_subscribe_addr='ipc:///tmp/6c76dc38-7d28-4840-b137-b1971fd44f0a', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:00:31 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:31 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:31 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:31 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:31 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:31 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:31 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:31 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:31 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:31 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:31 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:31 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:31 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:31 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:31 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:31 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:36 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:00:36 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:00:36 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:00:36 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:00:36 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:00:36 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:00:36 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:00:36 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:00:36 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_7166a7af'), local_subscribe_addr='ipc:///tmp/ba5121f5-d147-4b4f-80f8-e162a6751737', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:00:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:00:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:36 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:00:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:36 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:00:38 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 01-10 16:00:38 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 01-10 16:00:38 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+INFO 01-10 16:00:38 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 01-10 16:00:38 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 01-10 16:00:38 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 01-10 16:00:38 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 01-10 16:00:38 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+ERROR 01-10 16:00:38 [multiproc_executor.py:597] WorkerProc failed to start.
+ERROR 01-10 16:00:38 [multiproc_executor.py:597] Traceback (most recent call last):
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 571, in worker_main
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]     worker = WorkerProc(*args, **kwargs)
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 430, in __init__
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]     self.worker.init_device()
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/worker/worker_base.py", line 259, in init_device
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]     self.worker.init_device()  # type: ignore
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 187, in init_device
+ERROR 01-10 16:00:38 [multiproc_executor.py:597]     raise ValueError(
+ERROR 01-10 16:00:38 [multiproc_executor.py:597] ValueError: Free memory on device (77.12/79.11 GiB) on startup is less than desired GPU memory utilization (0.98, 77.53 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+INFO 01-10 16:00:38 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:00:38 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:00:38 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:00:38 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:00:38 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:00:38 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:00:38 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:00:38 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708] EngineCore failed to start.
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708] Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 699, in run_engine_core
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]     engine_core = EngineCoreProc(*args, **kwargs)
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 498, in __init__
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]     super().__init__(vllm_config, executor_class, log_stats,
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 83, in __init__
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]     self.model_executor = executor_class(vllm_config)
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/executor/executor_base.py", line 54, in __init__
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]     self._init_executor()
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 106, in _init_executor
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 509, in wait_for_ready
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708]     raise e from None
+[1;36m(EngineCore_DP0 pid=4156854)[0;0m ERROR 01-10 16:00:42 [core.py:708] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Benchmarking 70B | Max Seqs: 1024
+INFO 01-10 16:01:13 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-10 16:01:17 [datasets.py:507] Sampling input_len from [2047, 2047] and output_len from [10, 10]
+INFO 01-10 16:01:26 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'gpu_memory_utilization': 0.98, 'max_num_seqs': 1024, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 01-10 16:01:26 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-10 16:01:26 [model.py:1510] Using max model len 131072
+INFO 01-10 16:01:26 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-10 16:01:28 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m INFO 01-10 16:01:32 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m INFO 01-10 16:01:32 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m WARNING 01-10 16:01:32 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m INFO 01-10 16:01:32 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_ed44d7ba'), local_subscribe_addr='ipc:///tmp/f77f8b0c-51a0-45bf-879e-656077b35836', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:01:35 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:01:35 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:01:35 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:01:35 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:01:35 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:01:35 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:01:35 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:01:35 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:01:47 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_166e3784'), local_subscribe_addr='ipc:///tmp/165d3aa2-8eea-40c8-8fd3-eb1b6d8f92c2', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:01:47 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_79f4c017'), local_subscribe_addr='ipc:///tmp/3f8f187f-6d34-4b30-9a8e-a915b604b8a2', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:01:47 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_f9db12e3'), local_subscribe_addr='ipc:///tmp/c92e0a98-86a3-4fdc-8682-e5598d89dd32', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:01:47 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_bcb2ae57'), local_subscribe_addr='ipc:///tmp/d77695fa-980b-4a36-8ee9-5f152f03495a', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:01:47 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_492f6b4d'), local_subscribe_addr='ipc:///tmp/888db472-ab9f-43df-ab9e-5606a2203276', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:01:47 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_d645b1d1'), local_subscribe_addr='ipc:///tmp/d862eaa7-28d6-4a4e-8942-c1dc693a950f', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:01:47 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_aad1f4d2'), local_subscribe_addr='ipc:///tmp/c3b039e2-c19f-488b-bf15-b2d05d406cc0', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:01:47 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_00617841'), local_subscribe_addr='ipc:///tmp/33e512b6-b1e0-41a4-8d5c-d6c4063a0878', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:01:49 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:49 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:49 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:49 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:49 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:49 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:49 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:49 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:49 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:49 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:49 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:49 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:49 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:49 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:49 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:49 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:54 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:01:54 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:01:54 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:01:54 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:01:54 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:01:54 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:01:54 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:01:54 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:01:54 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_4c49ddbf'), local_subscribe_addr='ipc:///tmp/b1ee4f29-cee3-40bb-8f09-53860cd16f58', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:01:54 [__init__.py:1384] Found nccl from library libnccl.so.2
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:01:54 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:54 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:54 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:54 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:54 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:54 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:54 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:54 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:54 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:54 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:54 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:54 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:01:54 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:54 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:54 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:01:56 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 01-10 16:01:56 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 01-10 16:01:56 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 01-10 16:01:56 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 01-10 16:01:56 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 01-10 16:01:56 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 01-10 16:01:56 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 01-10 16:01:56 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+ERROR 01-10 16:01:57 [multiproc_executor.py:597] WorkerProc failed to start.
+ERROR 01-10 16:01:57 [multiproc_executor.py:597] Traceback (most recent call last):
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 571, in worker_main
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]     worker = WorkerProc(*args, **kwargs)
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 430, in __init__
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]     self.worker.init_device()
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/worker/worker_base.py", line 259, in init_device
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]     self.worker.init_device()  # type: ignore
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 187, in init_device
+ERROR 01-10 16:01:57 [multiproc_executor.py:597]     raise ValueError(
+ERROR 01-10 16:01:57 [multiproc_executor.py:597] ValueError: Free memory on device (77.12/79.11 GiB) on startup is less than desired GPU memory utilization (0.98, 77.53 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+INFO 01-10 16:01:57 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:01:57 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:01:57 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:01:57 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:01:57 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:01:57 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:01:57 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:01:57 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708] EngineCore failed to start.
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708] Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 699, in run_engine_core
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]     engine_core = EngineCoreProc(*args, **kwargs)
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 498, in __init__
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]     super().__init__(vllm_config, executor_class, log_stats,
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 83, in __init__
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]     self.model_executor = executor_class(vllm_config)
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/executor/executor_base.py", line 54, in __init__
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]     self._init_executor()
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 106, in _init_executor
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 509, in wait_for_ready
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708]     raise e from None
+[1;36m(EngineCore_DP0 pid=4159851)[0;0m ERROR 01-10 16:02:00 [core.py:708] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+=== Starting FP8 Benchmark ===
+Benchmarking 70B | Max Seqs: 256
+INFO 01-10 16:02:31 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-10 16:02:35 [datasets.py:507] Sampling input_len from [2047, 2047] and output_len from [10, 10]
+INFO 01-10 16:02:44 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'seed': 0, 'tensor_parallel_size': 8, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'gpu_memory_utilization': 0.98, 'max_num_seqs': 256, 'quantization': 'fp8', 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+INFO 01-10 16:02:44 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-10 16:02:44 [model.py:1510] Using max model len 131072
+INFO 01-10 16:02:44 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-10 16:02:47 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m INFO 01-10 16:02:50 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m INFO 01-10 16:02:50 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m WARNING 01-10 16:02:50 [multiproc_executor.py:720] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m INFO 01-10 16:02:50 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1, 2, 3, 4, 5, 6, 7], buffer_handle=(8, 16777216, 10, 'psm_819305a8'), local_subscribe_addr='ipc:///tmp/1bde9afa-506d-462f-8ec6-40ca4f142e36', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:02:53 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:02:53 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:02:53 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:02:54 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:02:54 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:02:54 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:02:54 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:02:54 [__init__.py:216] Automatically detected platform cuda.
+INFO 01-10 16:03:06 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_4715e9ac'), local_subscribe_addr='ipc:///tmp/5659e74f-37aa-4d38-86d8-880026d7ae62', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:03:06 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_06b2dea9'), local_subscribe_addr='ipc:///tmp/05dafba0-6ccd-4a13-8207-18d89c3d9d18', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:03:07 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_b999e30f'), local_subscribe_addr='ipc:///tmp/1acc310d-9b22-43ca-8a26-d005ca6d7eb7', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:03:07 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_ef333823'), local_subscribe_addr='ipc:///tmp/e29b9422-9bb6-46fa-9925-238e8af4994f', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:03:07 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_961ddeab'), local_subscribe_addr='ipc:///tmp/195a4cc4-0273-4d74-a618-870dc2be32d0', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:03:07 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_3041459e'), local_subscribe_addr='ipc:///tmp/b5881970-837e-4482-bd75-dc61e7116678', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:03:07 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_1170f50c'), local_subscribe_addr='ipc:///tmp/5e429a2f-47ea-4397-822c-8d9168ba0dfd', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 01-10 16:03:07 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_fb99d2c2'), local_subscribe_addr='ipc:///tmp/e556d520-fe82-4562-ba6b-7917cdfd9a34', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:03:08 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:08 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:08 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:08 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:08 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:08 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:08 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:08 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:08 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:08 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:08 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:08 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:08 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:08 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:08 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:08 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:13 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:03:13 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:03:13 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:03:13 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:03:13 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:03:13 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:03:13 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:03:13 [custom_all_reduce.py:35] Skipping P2P check and trusting the driver's P2P report.
+INFO 01-10 16:03:13 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[1, 2, 3, 4, 5, 6, 7], buffer_handle=(7, 4194304, 6, 'psm_9dffb4f6'), local_subscribe_addr='ipc:///tmp/eec96167-1716-449b-ac77-910fdc74178e', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+INFO 01-10 16:03:13 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:13 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:13 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:13 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:13 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:13 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:13 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:13 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:13 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:13 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:13 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:13 [__init__.py:1384] Found nccl from library libnccl.so.2
+INFO 01-10 16:03:13 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:13 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:13 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:13 [pynccl.py:103] vLLM is using nccl==2.28.8
+INFO 01-10 16:03:15 [parallel_state.py:1208] rank 6 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 6, EP rank 6
+INFO 01-10 16:03:15 [parallel_state.py:1208] rank 3 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 3, EP rank 3
+INFO 01-10 16:03:15 [parallel_state.py:1208] rank 7 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 7, EP rank 7
+INFO 01-10 16:03:15 [parallel_state.py:1208] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+INFO 01-10 16:03:15 [parallel_state.py:1208] rank 2 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 2, EP rank 2
+INFO 01-10 16:03:15 [parallel_state.py:1208] rank 5 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 5, EP rank 5
+INFO 01-10 16:03:15 [parallel_state.py:1208] rank 1 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 1, EP rank 1
+INFO 01-10 16:03:15 [parallel_state.py:1208] rank 4 in world size 8 is assigned as DP rank 0, PP rank 0, TP rank 4, EP rank 4
+ERROR 01-10 16:03:15 [multiproc_executor.py:597] WorkerProc failed to start.
+ERROR 01-10 16:03:15 [multiproc_executor.py:597] Traceback (most recent call last):
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 571, in worker_main
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]     worker = WorkerProc(*args, **kwargs)
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 430, in __init__
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]     self.worker.init_device()
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/worker/worker_base.py", line 259, in init_device
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]     self.worker.init_device()  # type: ignore
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 187, in init_device
+ERROR 01-10 16:03:15 [multiproc_executor.py:597]     raise ValueError(
+ERROR 01-10 16:03:15 [multiproc_executor.py:597] ValueError: Free memory on device (77.12/79.11 GiB) on startup is less than desired GPU memory utilization (0.98, 77.53 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+INFO 01-10 16:03:15 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:03:15 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:03:15 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:03:15 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:03:15 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:03:16 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:03:16 [multiproc_executor.py:558] Parent process exited, terminating worker
+INFO 01-10 16:03:16 [multiproc_executor.py:558] Parent process exited, terminating worker
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708] EngineCore failed to start.
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708] Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 699, in run_engine_core
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]     engine_core = EngineCoreProc(*args, **kwargs)
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 498, in __init__
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]     super().__init__(vllm_config, executor_class, log_stats,
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 83, in __init__
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]     self.model_executor = executor_class(vllm_config)
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/executor/executor_base.py", line 54, in __init__
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]     self._init_executor()
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 106, in _init_executor
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 509, in wait_for_ready
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708]     raise e from None
+[1;36m(EngineCore_DP0 pid=4162909)[0;0m ERROR 01-10 16:03:19 [core.py:708] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.

@@ -1,0 +1,809 @@
+Job started on srdgx00097
+=== Starting BF16 Benchmark ===
+Processing BF16 | Input Length: 512 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:21:57 [datasets.py:700] Sampling input_len from [511, 511] and output_len from [1, 1]
+INFO 05-28 16:22:01 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:22:01 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:22:01 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:22:01 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:22:01 [model.py:1678] Using max model len 131072
+INFO 05-28 16:22:01 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:22:01 [vllm.py:790] Asynchronous scheduling is enabled.
+INFO 05-28 16:22:05 [compilation.py:290] Enabled custom fusions: allreduce_rms
+(EngineCore pid=2439900) INFO 05-28 16:22:11 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': True}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2439900) WARNING 05-28 16:22:11 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2439900) INFO 05-28 16:22:11 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2440145) INFO 05-28 16:22:22 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:38723 backend=nccl
+(Worker pid=2440146) INFO 05-28 16:22:24 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:38723 backend=nccl
+(Worker pid=2440149) INFO 05-28 16:22:24 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:38723 backend=nccl
+(Worker pid=2440152) INFO 05-28 16:22:24 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:38723 backend=nccl
+(Worker pid=2440148) INFO 05-28 16:22:24 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:38723 backend=nccl
+(Worker pid=2440151) INFO 05-28 16:22:24 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:38723 backend=nccl
+(Worker pid=2440147) INFO 05-28 16:22:24 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:38723 backend=nccl
+(Worker pid=2440150) INFO 05-28 16:22:24 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:38723 backend=nccl
+(Worker pid=2440145) INFO 05-28 16:22:25 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2440145) INFO 05-28 16:22:30 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2440145) ERROR 05-28 16:22:31 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP6 pid=2440151) WARNING 05-28 16:22:35 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2440152) WARNING 05-28 16:22:35 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2440148) WARNING 05-28 16:22:35 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP1 pid=2440146) WARNING 05-28 16:22:35 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2440150) WARNING 05-28 16:22:35 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP2 pid=2440147) WARNING 05-28 16:22:35 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2440149) WARNING 05-28 16:22:35 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     super().__init__(
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     self._init_executor()
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108]     raise e from None
+(EngineCore pid=2439900) ERROR 05-28 16:22:38 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Processing BF16 | Input Length: 1024 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:23:14 [datasets.py:700] Sampling input_len from [1023, 1023] and output_len from [1, 1]
+INFO 05-28 16:23:22 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:23:22 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:23:22 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:23:22 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:23:22 [model.py:1678] Using max model len 131072
+INFO 05-28 16:23:22 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:23:22 [vllm.py:790] Asynchronous scheduling is enabled.
+INFO 05-28 16:23:27 [compilation.py:290] Enabled custom fusions: allreduce_rms
+(EngineCore pid=2442723) INFO 05-28 16:23:33 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': True}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2442723) WARNING 05-28 16:23:33 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2442723) INFO 05-28 16:23:33 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2443100) INFO 05-28 16:23:45 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:55087 backend=nccl
+(Worker pid=2443106) INFO 05-28 16:23:46 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:55087 backend=nccl
+(Worker pid=2443104) INFO 05-28 16:23:46 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:55087 backend=nccl
+(Worker pid=2443105) INFO 05-28 16:23:46 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:55087 backend=nccl
+(Worker pid=2443102) INFO 05-28 16:23:46 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:55087 backend=nccl
+(Worker pid=2443107) INFO 05-28 16:23:46 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:55087 backend=nccl
+(Worker pid=2443101) INFO 05-28 16:23:46 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:55087 backend=nccl
+(Worker pid=2443103) INFO 05-28 16:23:46 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:55087 backend=nccl
+(Worker pid=2443100) INFO 05-28 16:23:47 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2443100) INFO 05-28 16:23:52 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2443100) ERROR 05-28 16:23:52 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP1 pid=2443101) WARNING 05-28 16:23:57 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2443103) WARNING 05-28 16:23:57 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP2 pid=2443102) WARNING 05-28 16:23:57 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2443105) WARNING 05-28 16:23:57 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2443106) WARNING 05-28 16:23:57 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2443107) WARNING 05-28 16:23:57 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2443104) WARNING 05-28 16:23:57 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     super().__init__(
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     self._init_executor()
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108]     raise e from None
+(EngineCore pid=2442723) ERROR 05-28 16:23:59 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Processing BF16 | Input Length: 2048 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:24:38 [datasets.py:700] Sampling input_len from [2047, 2047] and output_len from [1, 1]
+INFO 05-28 16:24:53 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:24:53 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:24:53 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:24:53 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:24:53 [model.py:1678] Using max model len 131072
+INFO 05-28 16:24:53 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:24:53 [vllm.py:790] Asynchronous scheduling is enabled.
+INFO 05-28 16:24:58 [compilation.py:290] Enabled custom fusions: allreduce_rms
+(EngineCore pid=2446023) INFO 05-28 16:25:04 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': True}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2446023) WARNING 05-28 16:25:04 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2446023) INFO 05-28 16:25:04 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2446303) INFO 05-28 16:25:16 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:52085 backend=nccl
+(Worker pid=2446301) INFO 05-28 16:25:16 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:52085 backend=nccl
+(Worker pid=2446304) INFO 05-28 16:25:17 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:52085 backend=nccl
+(Worker pid=2446306) INFO 05-28 16:25:17 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:52085 backend=nccl
+(Worker pid=2446307) INFO 05-28 16:25:17 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:52085 backend=nccl
+(Worker pid=2446308) INFO 05-28 16:25:17 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:52085 backend=nccl
+(Worker pid=2446302) INFO 05-28 16:25:17 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:52085 backend=nccl
+(Worker pid=2446305) INFO 05-28 16:25:17 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:52085 backend=nccl
+(Worker pid=2446301) INFO 05-28 16:25:18 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2446301) INFO 05-28 16:25:23 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2446301) ERROR 05-28 16:25:23 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP4 pid=2446305) WARNING 05-28 16:25:28 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2446308) WARNING 05-28 16:25:28 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP2 pid=2446303) WARNING 05-28 16:25:28 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2446304) WARNING 05-28 16:25:28 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2446306) WARNING 05-28 16:25:28 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2446307) WARNING 05-28 16:25:28 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP1 pid=2446302) WARNING 05-28 16:25:28 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     super().__init__(
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     self._init_executor()
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108]     raise e from None
+(EngineCore pid=2446023) ERROR 05-28 16:25:31 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Processing BF16 | Input Length: 4096 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:26:08 [datasets.py:700] Sampling input_len from [4095, 4095] and output_len from [1, 1]
+INFO 05-28 16:26:39 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:26:39 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:26:39 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:26:39 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:26:39 [model.py:1678] Using max model len 131072
+INFO 05-28 16:26:39 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:26:39 [vllm.py:790] Asynchronous scheduling is enabled.
+INFO 05-28 16:26:44 [compilation.py:290] Enabled custom fusions: allreduce_rms
+(EngineCore pid=2449634) INFO 05-28 16:26:50 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': True}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2449634) WARNING 05-28 16:26:50 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2449634) INFO 05-28 16:26:50 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2449875) INFO 05-28 16:27:02 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:35427 backend=nccl
+(Worker pid=2449872) INFO 05-28 16:27:02 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:35427 backend=nccl
+(Worker pid=2449874) INFO 05-28 16:27:03 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:35427 backend=nccl
+(Worker pid=2449877) INFO 05-28 16:27:03 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:35427 backend=nccl
+(Worker pid=2449879) INFO 05-28 16:27:03 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:35427 backend=nccl
+(Worker pid=2449873) INFO 05-28 16:27:03 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:35427 backend=nccl
+(Worker pid=2449876) INFO 05-28 16:27:03 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:35427 backend=nccl
+(Worker pid=2449878) INFO 05-28 16:27:03 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:35427 backend=nccl
+(Worker pid=2449872) INFO 05-28 16:27:04 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2449872) INFO 05-28 16:27:09 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2449872) ERROR 05-28 16:27:10 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP1 pid=2449873) WARNING 05-28 16:27:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2449875) WARNING 05-28 16:27:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2449877) WARNING 05-28 16:27:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2449876) WARNING 05-28 16:27:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2449879) WARNING 05-28 16:27:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2449878) WARNING 05-28 16:27:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP2 pid=2449874) WARNING 05-28 16:27:14 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     super().__init__(
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     self._init_executor()
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108]     raise e from None
+(EngineCore pid=2449634) ERROR 05-28 16:27:17 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Processing BF16 | Input Length: 8192 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:27:55 [datasets.py:700] Sampling input_len from [8191, 8191] and output_len from [1, 1]
+INFO 05-28 16:28:59 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:28:59 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:28:59 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:28:59 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:28:59 [model.py:1678] Using max model len 131072
+INFO 05-28 16:28:59 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:28:59 [vllm.py:790] Asynchronous scheduling is enabled.
+INFO 05-28 16:29:03 [compilation.py:290] Enabled custom fusions: allreduce_rms
+(EngineCore pid=2454045) INFO 05-28 16:29:10 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': True}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2454045) WARNING 05-28 16:29:10 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2454045) INFO 05-28 16:29:10 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2454264) INFO 05-28 16:29:20 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:42869 backend=nccl
+(Worker pid=2454258) INFO 05-28 16:29:22 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:42869 backend=nccl
+(Worker pid=2454261) INFO 05-28 16:29:22 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:42869 backend=nccl
+(Worker pid=2454260) INFO 05-28 16:29:23 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:42869 backend=nccl
+(Worker pid=2454265) INFO 05-28 16:29:23 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:42869 backend=nccl
+(Worker pid=2454263) INFO 05-28 16:29:23 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:42869 backend=nccl
+(Worker pid=2454259) INFO 05-28 16:29:23 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:42869 backend=nccl
+(Worker pid=2454262) INFO 05-28 16:29:23 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:42869 backend=nccl
+(Worker pid=2454258) INFO 05-28 16:29:23 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2454258) INFO 05-28 16:29:28 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2454258) ERROR 05-28 16:29:28 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP2 pid=2454260) WARNING 05-28 16:29:33 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2454265) WARNING 05-28 16:29:33 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2454261) WARNING 05-28 16:29:33 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP1 pid=2454259) WARNING 05-28 16:29:33 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2454264) WARNING 05-28 16:29:33 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2454263) WARNING 05-28 16:29:36 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2454262) WARNING 05-28 16:29:36 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     super().__init__(
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     self._init_executor()
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108]     raise e from None
+(EngineCore pid=2454045) ERROR 05-28 16:29:37 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+=== Starting BF16 + Compilation Config Benchmark ===
+Processing BF16+CompilationConfig | Input Length: 512 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:30:14 [datasets.py:700] Sampling input_len from [511, 511] and output_len from [1, 1]
+INFO 05-28 16:30:18 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {'enable_sp': True, 'fuse_gemm_comms': True}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:30:18 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:30:18 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:30:18 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:30:18 [model.py:1678] Using max model len 131072
+INFO 05-28 16:30:18 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:30:18 [vllm.py:790] Asynchronous scheduling is enabled.
+WARNING 05-28 16:30:18 [vllm.py:1298] Batch sizes [1, 2, 4] are removed because they are not multiple of tp_size 8 when sequence parallelism is enabled
+WARNING 05-28 16:30:22 [compilation.py:1083] Using piecewise cudagraph with empty splitting_ops
+WARNING 05-28 16:30:22 [compilation.py:1097] Piecewise compilation with empty splitting_ops does not contain piecewise cudagraph. Setting cudagraph_mode to FULL.
+INFO 05-28 16:30:22 [compilation.py:290] Enabled custom fusions: gemm_comms, allreduce_rms
+(EngineCore pid=2456826) INFO 05-28 16:30:29 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 4095, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL: 2>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': True, 'fuse_gemm_comms': True, 'fuse_allreduce_rms': True, 'sp_min_token_num': 4096}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2456826) WARNING 05-28 16:30:29 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2456826) INFO 05-28 16:30:29 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2456991) INFO 05-28 16:30:41 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:51925 backend=nccl
+(Worker pid=2456996) INFO 05-28 16:30:41 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:51925 backend=nccl
+(Worker pid=2456995) INFO 05-28 16:30:41 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:51925 backend=nccl
+(Worker pid=2456994) INFO 05-28 16:30:42 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:51925 backend=nccl
+(Worker pid=2456993) INFO 05-28 16:30:42 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:51925 backend=nccl
+(Worker pid=2456997) INFO 05-28 16:30:42 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:51925 backend=nccl
+(Worker pid=2456998) INFO 05-28 16:30:42 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:51925 backend=nccl
+(Worker pid=2456992) INFO 05-28 16:30:42 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:51925 backend=nccl
+(Worker pid=2456991) INFO 05-28 16:30:42 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2456991) INFO 05-28 16:30:48 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2456991) ERROR 05-28 16:30:48 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP3 pid=2456994) WARNING 05-28 16:30:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP1 pid=2456992) WARNING 05-28 16:30:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2456997) WARNING 05-28 16:30:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2456998) WARNING 05-28 16:30:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP2 pid=2456993) WARNING 05-28 16:30:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2456996) WARNING 05-28 16:30:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2456995) WARNING 05-28 16:30:53 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     super().__init__(
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     self._init_executor()
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108]     raise e from None
+(EngineCore pid=2456826) ERROR 05-28 16:30:56 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Processing BF16+CompilationConfig | Input Length: 1024 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:31:32 [datasets.py:700] Sampling input_len from [1023, 1023] and output_len from [1, 1]
+INFO 05-28 16:31:39 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {'enable_sp': True, 'fuse_gemm_comms': True}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:31:39 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:31:39 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:31:39 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:31:39 [model.py:1678] Using max model len 131072
+INFO 05-28 16:31:39 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:31:39 [vllm.py:790] Asynchronous scheduling is enabled.
+WARNING 05-28 16:31:39 [vllm.py:1298] Batch sizes [1, 2, 4] are removed because they are not multiple of tp_size 8 when sequence parallelism is enabled
+WARNING 05-28 16:31:44 [compilation.py:1083] Using piecewise cudagraph with empty splitting_ops
+WARNING 05-28 16:31:44 [compilation.py:1097] Piecewise compilation with empty splitting_ops does not contain piecewise cudagraph. Setting cudagraph_mode to FULL.
+INFO 05-28 16:31:44 [compilation.py:290] Enabled custom fusions: gemm_comms, allreduce_rms
+(EngineCore pid=2460108) INFO 05-28 16:31:50 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 4095, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL: 2>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': True, 'fuse_gemm_comms': True, 'fuse_allreduce_rms': True, 'sp_min_token_num': 4096}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2460108) WARNING 05-28 16:31:50 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2460108) INFO 05-28 16:31:50 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2460325) INFO 05-28 16:32:00 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:44259 backend=nccl
+(Worker pid=2460329) INFO 05-28 16:32:03 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:44259 backend=nccl
+(Worker pid=2460326) INFO 05-28 16:32:03 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:44259 backend=nccl
+(Worker pid=2460330) INFO 05-28 16:32:03 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:44259 backend=nccl
+(Worker pid=2460332) INFO 05-28 16:32:03 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:44259 backend=nccl
+(Worker pid=2460327) INFO 05-28 16:32:03 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:44259 backend=nccl
+(Worker pid=2460328) INFO 05-28 16:32:03 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:44259 backend=nccl
+(Worker pid=2460331) INFO 05-28 16:32:03 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:44259 backend=nccl
+(Worker pid=2460325) INFO 05-28 16:32:04 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2460325) INFO 05-28 16:32:09 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2460325) ERROR 05-28 16:32:10 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP2 pid=2460327) WARNING 05-28 16:32:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2460329) WARNING 05-28 16:32:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2460330) WARNING 05-28 16:32:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2460331) WARNING 05-28 16:32:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2460328) WARNING 05-28 16:32:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP1 pid=2460326) WARNING 05-28 16:32:14 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2460332) WARNING 05-28 16:32:15 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     super().__init__(
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     self._init_executor()
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108]     raise e from None
+(EngineCore pid=2460108) ERROR 05-28 16:32:17 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Processing BF16+CompilationConfig | Input Length: 2048 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:32:56 [datasets.py:700] Sampling input_len from [2047, 2047] and output_len from [1, 1]
+INFO 05-28 16:33:13 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {'enable_sp': True, 'fuse_gemm_comms': True}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:33:13 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:33:13 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:33:13 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:33:13 [model.py:1678] Using max model len 131072
+INFO 05-28 16:33:13 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:33:13 [vllm.py:790] Asynchronous scheduling is enabled.
+WARNING 05-28 16:33:13 [vllm.py:1298] Batch sizes [1, 2, 4] are removed because they are not multiple of tp_size 8 when sequence parallelism is enabled
+WARNING 05-28 16:33:17 [compilation.py:1083] Using piecewise cudagraph with empty splitting_ops
+WARNING 05-28 16:33:17 [compilation.py:1097] Piecewise compilation with empty splitting_ops does not contain piecewise cudagraph. Setting cudagraph_mode to FULL.
+INFO 05-28 16:33:17 [compilation.py:290] Enabled custom fusions: gemm_comms, allreduce_rms
+(EngineCore pid=2463374) INFO 05-28 16:33:23 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 4095, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL: 2>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': True, 'fuse_gemm_comms': True, 'fuse_allreduce_rms': True, 'sp_min_token_num': 4096}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2463374) WARNING 05-28 16:33:23 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2463374) INFO 05-28 16:33:23 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2463519) INFO 05-28 16:33:33 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:38283 backend=nccl
+(Worker pid=2463516) INFO 05-28 16:33:35 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:38283 backend=nccl
+(Worker pid=2463523) INFO 05-28 16:33:36 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:38283 backend=nccl
+(Worker pid=2463517) INFO 05-28 16:33:36 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:38283 backend=nccl
+(Worker pid=2463521) INFO 05-28 16:33:36 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:38283 backend=nccl
+(Worker pid=2463518) INFO 05-28 16:33:36 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:38283 backend=nccl
+(Worker pid=2463522) INFO 05-28 16:33:36 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:38283 backend=nccl
+(Worker pid=2463520) INFO 05-28 16:33:36 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:38283 backend=nccl
+(Worker pid=2463516) INFO 05-28 16:33:37 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2463516) INFO 05-28 16:33:43 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2463516) ERROR 05-28 16:33:43 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP1 pid=2463517) WARNING 05-28 16:33:47 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2463522) WARNING 05-28 16:33:47 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2463521) WARNING 05-28 16:33:48 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP2 pid=2463518) WARNING 05-28 16:33:48 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2463520) WARNING 05-28 16:33:48 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2463523) WARNING 05-28 16:33:48 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2463519) WARNING 05-28 16:33:50 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     super().__init__(
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     self._init_executor()
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108]     raise e from None
+(EngineCore pid=2463374) ERROR 05-28 16:33:51 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Processing BF16+CompilationConfig | Input Length: 4096 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:34:30 [datasets.py:700] Sampling input_len from [4095, 4095] and output_len from [1, 1]
+INFO 05-28 16:35:01 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {'enable_sp': True, 'fuse_gemm_comms': True}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:35:01 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:35:01 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:35:01 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:35:01 [model.py:1678] Using max model len 131072
+INFO 05-28 16:35:01 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:35:01 [vllm.py:790] Asynchronous scheduling is enabled.
+WARNING 05-28 16:35:01 [vllm.py:1298] Batch sizes [1, 2, 4] are removed because they are not multiple of tp_size 8 when sequence parallelism is enabled
+WARNING 05-28 16:35:06 [compilation.py:1083] Using piecewise cudagraph with empty splitting_ops
+WARNING 05-28 16:35:06 [compilation.py:1097] Piecewise compilation with empty splitting_ops does not contain piecewise cudagraph. Setting cudagraph_mode to FULL.
+INFO 05-28 16:35:06 [compilation.py:290] Enabled custom fusions: gemm_comms, allreduce_rms
+(EngineCore pid=2467019) INFO 05-28 16:35:12 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 4095, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL: 2>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': True, 'fuse_gemm_comms': True, 'fuse_allreduce_rms': True, 'sp_min_token_num': 4096}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2467019) WARNING 05-28 16:35:12 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2467019) INFO 05-28 16:35:12 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2467347) INFO 05-28 16:35:22 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:46979 backend=nccl
+(Worker pid=2467343) INFO 05-28 16:35:24 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:46979 backend=nccl
+(Worker pid=2467348) INFO 05-28 16:35:24 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:46979 backend=nccl
+(Worker pid=2467349) INFO 05-28 16:35:25 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:46979 backend=nccl
+(Worker pid=2467344) INFO 05-28 16:35:25 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:46979 backend=nccl
+(Worker pid=2467345) INFO 05-28 16:35:25 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:46979 backend=nccl
+(Worker pid=2467350) INFO 05-28 16:35:25 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:46979 backend=nccl
+(Worker pid=2467346) INFO 05-28 16:35:25 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:46979 backend=nccl
+(Worker pid=2467343) INFO 05-28 16:35:26 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2467343) INFO 05-28 16:35:31 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2467343) ERROR 05-28 16:35:31 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP1 pid=2467344) WARNING 05-28 16:35:36 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP2 pid=2467345) WARNING 05-28 16:35:36 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2467348) WARNING 05-28 16:35:36 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2467349) WARNING 05-28 16:35:36 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2467347) WARNING 05-28 16:35:36 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2467350) WARNING 05-28 16:35:36 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2467346) WARNING 05-28 16:35:36 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     super().__init__(
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     self._init_executor()
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108]     raise e from None
+(EngineCore pid=2467019) ERROR 05-28 16:35:39 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Processing BF16+CompilationConfig | Input Length: 8192 | Output Length: 1
+When dataset path is not set, it will default to random dataset
+INFO 05-28 16:36:16 [datasets.py:700] Sampling input_len from [8191, 8191] and output_len from [1, 1]
+INFO 05-28 16:37:19 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', 'trust_remote_code': True, 'tensor_parallel_size': 8, 'enable_lora': None, 'reasoning_parser_plugin': '', 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {'enable_sp': True, 'fuse_gemm_comms': True}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct'}
+WARNING 05-28 16:37:19 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_VERSION
+WARNING 05-28 16:37:19 [envs.py:1744] Unknown vLLM environment variable detected: VLLM_FLASH_ATTN_SRC_DIR
+INFO 05-28 16:37:19 [model.py:549] Resolved architecture: LlamaForCausalLM
+INFO 05-28 16:37:19 [model.py:1678] Using max model len 131072
+INFO 05-28 16:37:19 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 05-28 16:37:19 [vllm.py:790] Asynchronous scheduling is enabled.
+WARNING 05-28 16:37:19 [vllm.py:1298] Batch sizes [1, 2, 4] are removed because they are not multiple of tp_size 8 when sequence parallelism is enabled
+WARNING 05-28 16:37:24 [compilation.py:1083] Using piecewise cudagraph with empty splitting_ops
+WARNING 05-28 16:37:24 [compilation.py:1097] Piecewise compilation with empty splitting_ops does not contain piecewise cudagraph. Setting cudagraph_mode to FULL.
+INFO 05-28 16:37:24 [compilation.py:290] Enabled custom fusions: gemm_comms, allreduce_rms
+(EngineCore pid=2471295) INFO 05-28 16:37:30 [core.py:105] Initializing a V1 LLM engine (v0.19.0+6bc3197f.nv26.04.48761268) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [32, 4095, 16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL: 2>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': True, 'fuse_gemm_comms': True, 'fuse_allreduce_rms': True, 'sp_min_token_num': 4096}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=2471295) WARNING 05-28 16:37:30 [multiproc_executor.py:1014] Reducing Torch parallelism from 32 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=2471295) INFO 05-28 16:37:30 [multiproc_executor.py:134] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.120.114.139 (local), world_size=8, local_world_size=8
+(Worker pid=2471514) INFO 05-28 16:37:41 [parallel_state.py:1400] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:47029 backend=nccl
+(Worker pid=2471511) INFO 05-28 16:37:41 [parallel_state.py:1400] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:47029 backend=nccl
+(Worker pid=2471516) INFO 05-28 16:37:42 [parallel_state.py:1400] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:47029 backend=nccl
+(Worker pid=2471517) INFO 05-28 16:37:42 [parallel_state.py:1400] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:47029 backend=nccl
+(Worker pid=2471515) INFO 05-28 16:37:42 [parallel_state.py:1400] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:47029 backend=nccl
+(Worker pid=2471519) INFO 05-28 16:37:42 [parallel_state.py:1400] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:47029 backend=nccl
+(Worker pid=2471518) INFO 05-28 16:37:42 [parallel_state.py:1400] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:47029 backend=nccl
+(Worker pid=2471513) INFO 05-28 16:37:42 [parallel_state.py:1400] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:47029 backend=nccl
+(Worker pid=2471511) INFO 05-28 16:37:43 [pynccl.py:111] vLLM is using nccl==2.29.7
+(Worker pid=2471511) INFO 05-28 16:37:48 [parallel_state.py:1716] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857] WorkerProc failed to start.
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857] Traceback (most recent call last):
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 826, in worker_main
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]     worker = WorkerProc(*args, **kwargs)
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 605, in __init__
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]     self.worker.init_device()
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/worker_base.py", line 312, in init_device
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]     self.worker.init_device()  # type: ignore
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]     return func(*args, **kwargs)
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 283, in init_device
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]     self.requested_memory = request_memory(init_snapshot, self.cache_config)
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/utils.py", line 413, in request_memory
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857]     raise ValueError(
+(Worker pid=2471511) ERROR 05-28 16:37:48 [multiproc_executor.py:857] ValueError: Free memory on device cuda:0 (57.43/79.11 GiB) on startup is less than desired GPU memory utilization (0.9, 71.2 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+(Worker_TP1 pid=2471513) WARNING 05-28 16:37:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP2 pid=2471514) WARNING 05-28 16:37:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP4 pid=2471516) WARNING 05-28 16:37:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP6 pid=2471518) WARNING 05-28 16:37:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP5 pid=2471517) WARNING 05-28 16:37:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP7 pid=2471519) WARNING 05-28 16:37:53 [multiproc_executor.py:871] WorkerProc was terminated
+(Worker_TP3 pid=2471515) WARNING 05-28 16:37:53 [multiproc_executor.py:871] WorkerProc was terminated
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108] EngineCore failed to start.
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108] Traceback (most recent call last):
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1082, in run_engine_core
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 848, in __init__
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     super().__init__(
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 114, in __init__
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 101, in __init__
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     super().__init__(vllm_config)
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     return func(*args, **kwargs)
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     self._init_executor()
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 190, in _init_executor
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 736, in wait_for_ready
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108]     raise e from None
+(EngineCore pid=2471295) ERROR 05-28 16:37:56 [core.py:1108] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Job finished

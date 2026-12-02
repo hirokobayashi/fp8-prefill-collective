@@ -1,0 +1,36 @@
+INFO 05-21 14:57:26 [__init__.py:216] Automatically detected platform cuda.
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x146a5f807a60>, seed=8190870, num_prompts=500, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, custom_output_len=256, custom_skip_chat_template=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, random_input_len=1024, random_output_len=10, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 0}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='vllm', endpoint_type=None, base_url=None, host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='/lustre/share/downloaded/models/meta-llama/Llama-3.3-70B-Instruct', tokenizer=None, use_beam_search=False, logprobs=None, request_rate=19.6, burstiness=1.0, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=False, save_detailed=False, append_result=False, metadata=None, result_dir=None, result_filename=None, ignore_eos=False, percentile_metrics='ttft,tpot,itl', metric_percentiles='99', goodput=None, request_id_prefix='benchmark-serving', top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=600)
+INFO 05-21 14:57:30 [datasets.py:507] Sampling input_len from [1023, 1023] and output_len from [10, 10]
+Starting initial single prompt test run...
+Waiting for endpoint to become up in 600 seconds
+ |          | 00:00 elapsed, ? remaining |          | 00:00 elapsed, 00:10 remaining |          | 00:00 elapsed, 18:43:33 remaining
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: 19.6
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/500 [00:00<?, ?it/s]  0%|          | 1/500 [00:00<01:12,  6.85it/s]  0%|          | 2/500 [00:01<07:51,  1.06it/s]  1%|          | 4/500 [00:01<03:15,  2.54it/s]  1%|          | 6/500 [00:01<01:57,  4.21it/s]  3%|▎         | 17/500 [00:02<00:29, 16.21it/s]  5%|▌         | 27/500 [00:02<00:16, 27.85it/s]  7%|▋         | 33/500 [00:02<00:22, 20.73it/s]  8%|▊         | 38/500 [00:03<00:49,  9.38it/s]  8%|▊         | 41/500 [00:04<01:03,  7.25it/s]  9%|▉         | 44/500 [00:04<00:55,  8.26it/s] 10%|▉         | 48/500 [00:05<00:47,  9.45it/s] 10%|█         | 50/500 [00:05<00:55,  8.16it/s] 10%|█         | 52/500 [00:05<00:58,  7.65it/s] 11%|█         | 54/500 [00:06<01:05,  6.80it/s] 12%|█▏        | 58/500 [00:06<00:55,  7.92it/s] 13%|█▎        | 64/500 [00:07<00:43,  9.96it/s] 15%|█▍        | 73/500 [00:07<00:30, 14.01it/s] 17%|█▋        | 83/500 [00:07<00:20, 20.07it/s] 18%|█▊        | 90/500 [00:07<00:17, 23.70it/s] 19%|█▉        | 94/500 [00:08<00:19, 21.18it/s] 20%|█▉        | 98/500 [00:08<00:19, 20.38it/s] 20%|██        | 102/500 [00:08<00:17, 22.25it/s] 22%|██▏       | 108/500 [00:08<00:15, 25.32it/s] 23%|██▎       | 115/500 [00:09<00:15, 25.60it/s] 24%|██▍       | 122/500 [00:09<00:13, 27.34it/s] 26%|██▌       | 128/500 [00:09<00:13, 27.20it/s] 27%|██▋       | 134/500 [00:09<00:16, 22.68it/s] 28%|██▊       | 138/500 [00:10<00:20, 17.51it/s] 28%|██▊       | 141/500 [00:10<00:25, 13.81it/s] 29%|██▉       | 146/500 [00:11<00:26, 13.22it/s] 30%|███       | 151/500 [00:11<00:27, 12.84it/s] 31%|███       | 153/500 [00:11<00:33, 10.29it/s] 31%|███▏      | 157/500 [00:12<00:33, 10.11it/s] 32%|███▏      | 162/500 [00:12<00:31, 10.71it/s] 33%|███▎      | 166/500 [00:13<00:32, 10.41it/s] 34%|███▍      | 170/500 [00:13<00:32, 10.18it/s] 35%|███▌      | 177/500 [00:13<00:26, 12.22it/s] 37%|███▋      | 184/500 [00:14<00:23, 13.65it/s] 39%|███▉      | 194/500 [00:14<00:18, 16.82it/s] 40%|████      | 202/500 [00:15<00:16, 17.58it/s] 42%|████▏     | 210/500 [00:15<00:16, 18.07it/s] 43%|████▎     | 217/500 [00:16<00:15, 17.74it/s] 45%|████▌     | 225/500 [00:16<00:15, 18.21it/s] 47%|████▋     | 233/500 [00:16<00:14, 18.53it/s] 48%|████▊     | 241/500 [00:17<00:13, 18.78it/s] 50%|████▉     | 248/500 [00:17<00:13, 18.21it/s] 51%|█████     | 255/500 [00:18<00:13, 17.81it/s] 53%|█████▎    | 264/500 [00:18<00:12, 19.00it/s] 55%|█████▍    | 274/500 [00:18<00:11, 20.53it/s] 56%|█████▌    | 281/500 [00:19<00:11, 19.46it/s] 58%|█████▊    | 289/500 [00:19<00:10, 19.43it/s] 60%|█████▉    | 298/500 [00:20<00:10, 20.12it/s] 62%|██████▏   | 308/500 [00:20<00:09, 21.33it/s] 63%|██████▎   | 317/500 [00:20<00:08, 21.46it/s] 64%|██████▍   | 322/500 [00:21<00:09, 18.62it/s] 66%|██████▌   | 330/500 [00:21<00:09, 18.82it/s] 67%|██████▋   | 337/500 [00:22<00:08, 18.24it/s] 69%|██████▉   | 345/500 [00:22<00:08, 18.55it/s] 71%|███████   | 354/500 [00:23<00:07, 19.48it/s] 72%|███████▏  | 362/500 [00:23<00:07, 19.43it/s] 74%|███████▍  | 371/500 [00:23<00:06, 20.12it/s] 75%|███████▌  | 377/500 [00:24<00:06, 18.43it/s] 77%|███████▋  | 384/500 [00:24<00:06, 17.96it/s] 78%|███████▊  | 392/500 [00:25<00:05, 18.36it/s] 80%|███████▉  | 399/500 [00:25<00:05, 17.93it/s] 81%|████████▏ | 407/500 [00:25<00:05, 18.34it/s] 83%|████████▎ | 414/500 [00:26<00:04, 17.91it/s] 84%|████████▍ | 422/500 [00:26<00:04, 18.34it/s] 91%|█████████ | 454/500 [00:26<00:00, 46.59it/s]100%|██████████| 500/500 [00:26<00:00, 18.53it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     500       
+Request rate configured (RPS):           19.60     
+Benchmark duration (s):                  26.98     
+Total input tokens:                      511208    
+Total generated tokens:                  4766      
+Request throughput (req/s):              18.53     
+Output token throughput (tok/s):         176.63    
+Peak output token throughput (tok/s):    507.00    
+Peak concurrent requests:                121.00    
+Total Token throughput (tok/s):          19122.56  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1056.12   
+Median TTFT (ms):                        1190.81   
+P99 TTFT (ms):                           1919.31   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          331.08    
+Median TPOT (ms):                        413.43    
+P99 TPOT (ms):                           414.87    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           329.65    
+Median ITL (ms):                         413.39    
+P99 ITL (ms):                            417.05    
+==================================================

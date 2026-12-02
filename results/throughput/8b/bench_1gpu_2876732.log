@@ -1,0 +1,513 @@
+Job started on srdgx00154
+Target Model: /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B
+=== Starting BF16 Benchmark (1GPU) ===
+Processing BF16 | Input Length: 512
+INFO 01-09 05:25:16 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:25:19 [datasets.py:507] Sampling input_len from [512, 512] and output_len from [10, 10]
+INFO 01-09 05:25:21 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'dtype': 'bfloat16', 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:25:21 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:25:21 [model.py:1510] Using max model len 131072
+INFO 01-09 05:25:22 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:25:24 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:26 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:26 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:28 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:28 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:28 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:28 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:28 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:36 [default_loader.py:267] Loading weights took 7.82 seconds
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:37 [gpu_model_runner.py:2653] Model loading took 14.9889 GiB and 7.990063 seconds
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:40 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/fcd211cdf4/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:40 [backends.py:559] Dynamo bytecode transform time: 3.55 s
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:43 [backends.py:197] Cache the graph for dynamic shape for later use
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:25:56 [backends.py:218] Compiling a graph for dynamic shape takes 15.50 s
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:26:06 [monitor.py:34] torch.compile takes 19.05 s in total
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:26:06 [gpu_worker.py:298] Available KV cache memory: 54.19 GiB
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:26:07 [kv_cache_utils.py:1087] GPU KV cache size: 443,888 tokens
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:26:07 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.39x
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:26:12 [gpu_model_runner.py:3480] Graph capturing finished in 5 secs, took -1.55 GiB
+[1;36m(EngineCore_DP0 pid=1984696)[0;0m INFO 01-09 05:26:12 [core.py:210] init engine (profile, create kv cache, warmup model) took 35.12 seconds
+INFO 01-09 05:26:12 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 27743
+INFO 01-09 05:26:12 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:26:25 [loggers.py:127] Engine 000: Avg prompt throughput: 40761.4 tokens/s, Avg generation throughput: 682.3 tokens/s, Running: 287 reqs, Waiting: 1006 reqs, GPU KV cache usage: 33.8%, Prefix cache hit rate: 0.4%
+INFO 01-09 05:26:35 [loggers.py:127] Engine 000: Avg prompt throughput: 40658.7 tokens/s, Avg generation throughput: 797.6 tokens/s, Running: 285 reqs, Waiting: 184 reqs, GPU KV cache usage: 33.7%, Prefix cache hit rate: 0.5%
+Throughput: 79.68 requests/s, 41506.27 total tokens/s, 796.78 output tokens/s
+Total num prompt tokens:  1021854
+Total num output tokens:  20000
+Processing BF16 | Input Length: 1024
+INFO 01-09 05:27:03 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:27:06 [datasets.py:507] Sampling input_len from [1024, 1024] and output_len from [10, 10]
+INFO 01-09 05:27:11 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'dtype': 'bfloat16', 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:27:11 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:27:11 [model.py:1510] Using max model len 131072
+INFO 01-09 05:27:11 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:27:13 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:16 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:16 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:17 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:17 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:17 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:18 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:18 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:24 [default_loader.py:267] Loading weights took 6.67 seconds
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:25 [gpu_model_runner.py:2653] Model loading took 14.9889 GiB and 6.923738 seconds
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:28 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/fcd211cdf4/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:28 [backends.py:559] Dynamo bytecode transform time: 3.58 s
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:32 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 2.936 s
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:32 [monitor.py:34] torch.compile takes 3.58 s in total
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:33 [gpu_worker.py:298] Available KV cache memory: 54.19 GiB
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:34 [kv_cache_utils.py:1087] GPU KV cache size: 443,904 tokens
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:34 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.39x
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:39 [gpu_model_runner.py:3480] Graph capturing finished in 5 secs, took -1.55 GiB
+[1;36m(EngineCore_DP0 pid=1991331)[0;0m INFO 01-09 05:27:39 [core.py:210] init engine (profile, create kv cache, warmup model) took 13.91 seconds
+INFO 01-09 05:27:39 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 27744
+INFO 01-09 05:27:39 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:27:53 [loggers.py:127] Engine 000: Avg prompt throughput: 41066.5 tokens/s, Avg generation throughput: 349.8 tokens/s, Running: 145 reqs, Waiting: 1444 reqs, GPU KV cache usage: 33.8%, Prefix cache hit rate: 0.3%
+INFO 01-09 05:28:03 [loggers.py:127] Engine 000: Avg prompt throughput: 40985.2 tokens/s, Avg generation throughput: 400.3 tokens/s, Running: 145 reqs, Waiting: 1030 reqs, GPU KV cache usage: 33.8%, Prefix cache hit rate: 0.3%
+INFO 01-09 05:28:14 [loggers.py:127] Engine 000: Avg prompt throughput: 41196.8 tokens/s, Avg generation throughput: 403.7 tokens/s, Running: 144 reqs, Waiting: 615 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.4%
+INFO 01-09 05:28:24 [loggers.py:127] Engine 000: Avg prompt throughput: 41057.2 tokens/s, Avg generation throughput: 401.6 tokens/s, Running: 144 reqs, Waiting: 202 reqs, GPU KV cache usage: 33.6%, Prefix cache hit rate: 0.3%
+Throughput: 40.17 requests/s, 41477.61 total tokens/s, 401.73 output tokens/s
+Total num prompt tokens:  2044935
+Total num output tokens:  20000
+Processing BF16 | Input Length: 2048
+INFO 01-09 05:28:55 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:28:58 [datasets.py:507] Sampling input_len from [2048, 2048] and output_len from [10, 10]
+INFO 01-09 05:29:07 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'dtype': 'bfloat16', 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:29:07 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:29:07 [model.py:1510] Using max model len 131072
+INFO 01-09 05:29:07 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:29:10 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:12 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:12 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:13 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:13 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:13 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:14 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:14 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:20 [default_loader.py:267] Loading weights took 6.40 seconds
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:21 [gpu_model_runner.py:2653] Model loading took 14.9889 GiB and 6.637201 seconds
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:24 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/fcd211cdf4/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:24 [backends.py:559] Dynamo bytecode transform time: 3.56 s
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:28 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 2.860 s
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:28 [monitor.py:34] torch.compile takes 3.56 s in total
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:29 [gpu_worker.py:298] Available KV cache memory: 54.19 GiB
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:29 [kv_cache_utils.py:1087] GPU KV cache size: 443,904 tokens
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:29 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.39x
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:34 [gpu_model_runner.py:3480] Graph capturing finished in 4 secs, took -1.55 GiB
+[1;36m(EngineCore_DP0 pid=1998448)[0;0m INFO 01-09 05:29:34 [core.py:210] init engine (profile, create kv cache, warmup model) took 13.60 seconds
+INFO 01-09 05:29:35 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 27744
+INFO 01-09 05:29:35 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:29:52 [loggers.py:127] Engine 000: Avg prompt throughput: 40220.6 tokens/s, Avg generation throughput: 176.2 tokens/s, Running: 72 reqs, Waiting: 1656 reqs, GPU KV cache usage: 33.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:30:02 [loggers.py:127] Engine 000: Avg prompt throughput: 40622.8 tokens/s, Avg generation throughput: 198.1 tokens/s, Running: 73 reqs, Waiting: 1456 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:30:12 [loggers.py:127] Engine 000: Avg prompt throughput: 40560.0 tokens/s, Avg generation throughput: 198.3 tokens/s, Running: 73 reqs, Waiting: 1257 reqs, GPU KV cache usage: 33.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:30:22 [loggers.py:127] Engine 000: Avg prompt throughput: 40650.9 tokens/s, Avg generation throughput: 198.8 tokens/s, Running: 73 reqs, Waiting: 1057 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:30:32 [loggers.py:127] Engine 000: Avg prompt throughput: 40707.1 tokens/s, Avg generation throughput: 199.1 tokens/s, Running: 73 reqs, Waiting: 857 reqs, GPU KV cache usage: 33.6%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:30:42 [loggers.py:127] Engine 000: Avg prompt throughput: 40670.1 tokens/s, Avg generation throughput: 199.0 tokens/s, Running: 72 reqs, Waiting: 657 reqs, GPU KV cache usage: 33.3%, Prefix cache hit rate: 0.2%
+INFO 01-09 05:30:53 [loggers.py:127] Engine 000: Avg prompt throughput: 40600.2 tokens/s, Avg generation throughput: 198.3 tokens/s, Running: 73 reqs, Waiting: 457 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.2%
+INFO 01-09 05:31:03 [loggers.py:127] Engine 000: Avg prompt throughput: 40452.7 tokens/s, Avg generation throughput: 197.6 tokens/s, Running: 73 reqs, Waiting: 258 reqs, GPU KV cache usage: 33.7%, Prefix cache hit rate: 0.2%
+INFO 01-09 05:31:13 [loggers.py:127] Engine 000: Avg prompt throughput: 40656.3 tokens/s, Avg generation throughput: 198.4 tokens/s, Running: 74 reqs, Waiting: 58 reqs, GPU KV cache usage: 34.2%, Prefix cache hit rate: 0.3%
+Throughput: 19.82 requests/s, 40749.80 total tokens/s, 198.21 output tokens/s
+Total num prompt tokens:  4091758
+Total num output tokens:  20000
+Processing BF16 | Input Length: 4096
+INFO 01-09 05:31:43 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:31:46 [datasets.py:507] Sampling input_len from [4096, 4096] and output_len from [10, 10]
+INFO 01-09 05:32:04 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'dtype': 'bfloat16', 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:32:04 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:32:04 [model.py:1510] Using max model len 131072
+INFO 01-09 05:32:04 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:32:07 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:09 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:09 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:10 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:11 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:11 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:11 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:11 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:18 [default_loader.py:267] Loading weights took 6.71 seconds
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:18 [gpu_model_runner.py:2653] Model loading took 14.9889 GiB and 6.901503 seconds
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:22 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/fcd211cdf4/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:22 [backends.py:559] Dynamo bytecode transform time: 3.55 s
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:25 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 2.904 s
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:26 [monitor.py:34] torch.compile takes 3.55 s in total
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:27 [gpu_worker.py:298] Available KV cache memory: 54.19 GiB
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:27 [kv_cache_utils.py:1087] GPU KV cache size: 443,904 tokens
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:27 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.39x
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:32 [gpu_model_runner.py:3480] Graph capturing finished in 4 secs, took -1.55 GiB
+[1;36m(EngineCore_DP0 pid=2008802)[0;0m INFO 01-09 05:32:32 [core.py:210] init engine (profile, create kv cache, warmup model) took 13.54 seconds
+INFO 01-09 05:32:32 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 27744
+INFO 01-09 05:32:32 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:32:57 [loggers.py:127] Engine 000: Avg prompt throughput: 38848.0 tokens/s, Avg generation throughput: 87.5 tokens/s, Running: 37 reqs, Waiting: 1767 reqs, GPU KV cache usage: 33.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:33:07 [loggers.py:127] Engine 000: Avg prompt throughput: 39073.2 tokens/s, Avg generation throughput: 95.4 tokens/s, Running: 37 reqs, Waiting: 1671 reqs, GPU KV cache usage: 33.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:33:17 [loggers.py:127] Engine 000: Avg prompt throughput: 38976.2 tokens/s, Avg generation throughput: 95.2 tokens/s, Running: 37 reqs, Waiting: 1575 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:33:27 [loggers.py:127] Engine 000: Avg prompt throughput: 38963.8 tokens/s, Avg generation throughput: 95.2 tokens/s, Running: 37 reqs, Waiting: 1479 reqs, GPU KV cache usage: 33.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:33:37 [loggers.py:127] Engine 000: Avg prompt throughput: 38614.0 tokens/s, Avg generation throughput: 94.3 tokens/s, Running: 37 reqs, Waiting: 1384 reqs, GPU KV cache usage: 34.2%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:33:47 [loggers.py:127] Engine 000: Avg prompt throughput: 38988.0 tokens/s, Avg generation throughput: 95.2 tokens/s, Running: 37 reqs, Waiting: 1288 reqs, GPU KV cache usage: 34.0%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:33:57 [loggers.py:127] Engine 000: Avg prompt throughput: 38981.6 tokens/s, Avg generation throughput: 95.2 tokens/s, Running: 37 reqs, Waiting: 1192 reqs, GPU KV cache usage: 33.8%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:34:07 [loggers.py:127] Engine 000: Avg prompt throughput: 39249.2 tokens/s, Avg generation throughput: 95.9 tokens/s, Running: 37 reqs, Waiting: 1096 reqs, GPU KV cache usage: 33.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:34:17 [loggers.py:127] Engine 000: Avg prompt throughput: 39223.7 tokens/s, Avg generation throughput: 95.8 tokens/s, Running: 37 reqs, Waiting: 1000 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:34:27 [loggers.py:127] Engine 000: Avg prompt throughput: 39223.0 tokens/s, Avg generation throughput: 95.8 tokens/s, Running: 37 reqs, Waiting: 904 reqs, GPU KV cache usage: 33.3%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:34:37 [loggers.py:127] Engine 000: Avg prompt throughput: 39173.7 tokens/s, Avg generation throughput: 95.5 tokens/s, Running: 38 reqs, Waiting: 808 reqs, GPU KV cache usage: 35.0%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:34:47 [loggers.py:127] Engine 000: Avg prompt throughput: 39177.8 tokens/s, Avg generation throughput: 95.9 tokens/s, Running: 37 reqs, Waiting: 712 reqs, GPU KV cache usage: 33.9%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:34:57 [loggers.py:127] Engine 000: Avg prompt throughput: 39213.3 tokens/s, Avg generation throughput: 95.8 tokens/s, Running: 37 reqs, Waiting: 616 reqs, GPU KV cache usage: 33.8%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:35:07 [loggers.py:127] Engine 000: Avg prompt throughput: 39251.6 tokens/s, Avg generation throughput: 95.9 tokens/s, Running: 37 reqs, Waiting: 520 reqs, GPU KV cache usage: 33.6%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:35:17 [loggers.py:127] Engine 000: Avg prompt throughput: 39171.8 tokens/s, Avg generation throughput: 95.7 tokens/s, Running: 37 reqs, Waiting: 424 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:35:27 [loggers.py:127] Engine 000: Avg prompt throughput: 38819.9 tokens/s, Avg generation throughput: 95.5 tokens/s, Running: 36 reqs, Waiting: 329 reqs, GPU KV cache usage: 33.3%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:35:37 [loggers.py:127] Engine 000: Avg prompt throughput: 39241.7 tokens/s, Avg generation throughput: 95.1 tokens/s, Running: 37 reqs, Waiting: 233 reqs, GPU KV cache usage: 34.0%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:35:47 [loggers.py:127] Engine 000: Avg prompt throughput: 39166.6 tokens/s, Avg generation throughput: 95.7 tokens/s, Running: 37 reqs, Waiting: 137 reqs, GPU KV cache usage: 33.9%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:35:57 [loggers.py:127] Engine 000: Avg prompt throughput: 39570.1 tokens/s, Avg generation throughput: 96.6 tokens/s, Running: 37 reqs, Waiting: 40 reqs, GPU KV cache usage: 33.7%, Prefix cache hit rate: 0.2%
+Throughput: 9.55 requests/s, 39184.12 total tokens/s, 95.46 output tokens/s
+Total num prompt tokens:  8189275
+Total num output tokens:  20000
+Processing BF16 | Input Length: 8192
+INFO 01-09 05:36:28 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:36:31 [datasets.py:507] Sampling input_len from [8192, 8192] and output_len from [10, 10]
+INFO 01-09 05:37:08 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'dtype': 'bfloat16', 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:37:08 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:37:08 [model.py:1510] Using max model len 131072
+INFO 01-09 05:37:09 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:37:11 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:13 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:13 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:15 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:15 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:15 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:15 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:15 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:23 [default_loader.py:267] Loading weights took 7.45 seconds
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:23 [gpu_model_runner.py:2653] Model loading took 14.9889 GiB and 7.717395 seconds
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:27 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/fcd211cdf4/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:27 [backends.py:559] Dynamo bytecode transform time: 3.66 s
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:30 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 2.922 s
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:31 [monitor.py:34] torch.compile takes 3.66 s in total
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:32 [gpu_worker.py:298] Available KV cache memory: 54.19 GiB
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:32 [kv_cache_utils.py:1087] GPU KV cache size: 443,904 tokens
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:32 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.39x
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:37 [gpu_model_runner.py:3480] Graph capturing finished in 5 secs, took -1.55 GiB
+[1;36m(EngineCore_DP0 pid=2026085)[0;0m INFO 01-09 05:37:37 [core.py:210] init engine (profile, create kv cache, warmup model) took 14.09 seconds
+INFO 01-09 05:37:38 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 27744
+INFO 01-09 05:37:38 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:38:16 [loggers.py:127] Engine 000: Avg prompt throughput: 36207.1 tokens/s, Avg generation throughput: 41.8 tokens/s, Running: 19 reqs, Waiting: 1831 reqs, GPU KV cache usage: 34.8%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:38:26 [loggers.py:127] Engine 000: Avg prompt throughput: 36431.9 tokens/s, Avg generation throughput: 44.5 tokens/s, Running: 19 reqs, Waiting: 1785 reqs, GPU KV cache usage: 34.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:38:36 [loggers.py:127] Engine 000: Avg prompt throughput: 36417.7 tokens/s, Avg generation throughput: 44.5 tokens/s, Running: 19 reqs, Waiting: 1739 reqs, GPU KV cache usage: 34.6%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:38:47 [loggers.py:127] Engine 000: Avg prompt throughput: 36394.0 tokens/s, Avg generation throughput: 44.4 tokens/s, Running: 19 reqs, Waiting: 1693 reqs, GPU KV cache usage: 34.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:38:57 [loggers.py:127] Engine 000: Avg prompt throughput: 36391.2 tokens/s, Avg generation throughput: 44.4 tokens/s, Running: 19 reqs, Waiting: 1647 reqs, GPU KV cache usage: 34.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:39:08 [loggers.py:127] Engine 000: Avg prompt throughput: 36411.9 tokens/s, Avg generation throughput: 44.4 tokens/s, Running: 19 reqs, Waiting: 1601 reqs, GPU KV cache usage: 34.3%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:39:18 [loggers.py:127] Engine 000: Avg prompt throughput: 36460.4 tokens/s, Avg generation throughput: 44.5 tokens/s, Running: 19 reqs, Waiting: 1555 reqs, GPU KV cache usage: 34.2%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:39:28 [loggers.py:127] Engine 000: Avg prompt throughput: 36650.6 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 1509 reqs, GPU KV cache usage: 34.2%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:39:38 [loggers.py:127] Engine 000: Avg prompt throughput: 36614.4 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 1463 reqs, GPU KV cache usage: 34.1%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:39:49 [loggers.py:127] Engine 000: Avg prompt throughput: 36627.9 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 1417 reqs, GPU KV cache usage: 34.0%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:39:59 [loggers.py:127] Engine 000: Avg prompt throughput: 36574.5 tokens/s, Avg generation throughput: 44.6 tokens/s, Running: 19 reqs, Waiting: 1371 reqs, GPU KV cache usage: 33.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:40:09 [loggers.py:127] Engine 000: Avg prompt throughput: 36616.6 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 1325 reqs, GPU KV cache usage: 33.8%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:40:20 [loggers.py:127] Engine 000: Avg prompt throughput: 36620.8 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 1279 reqs, GPU KV cache usage: 33.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:40:30 [loggers.py:127] Engine 000: Avg prompt throughput: 36572.1 tokens/s, Avg generation throughput: 44.6 tokens/s, Running: 19 reqs, Waiting: 1233 reqs, GPU KV cache usage: 33.6%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:40:40 [loggers.py:127] Engine 000: Avg prompt throughput: 36605.3 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 1187 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:40:50 [loggers.py:127] Engine 000: Avg prompt throughput: 36602.8 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 1141 reqs, GPU KV cache usage: 33.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:41:01 [loggers.py:127] Engine 000: Avg prompt throughput: 36576.6 tokens/s, Avg generation throughput: 44.6 tokens/s, Running: 19 reqs, Waiting: 1095 reqs, GPU KV cache usage: 33.3%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:41:11 [loggers.py:127] Engine 000: Avg prompt throughput: 35850.2 tokens/s, Avg generation throughput: 43.8 tokens/s, Running: 19 reqs, Waiting: 1050 reqs, GPU KV cache usage: 35.1%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:41:21 [loggers.py:127] Engine 000: Avg prompt throughput: 36609.3 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 1004 reqs, GPU KV cache usage: 35.0%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:41:32 [loggers.py:127] Engine 000: Avg prompt throughput: 36662.8 tokens/s, Avg generation throughput: 44.8 tokens/s, Running: 19 reqs, Waiting: 958 reqs, GPU KV cache usage: 34.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:41:42 [loggers.py:127] Engine 000: Avg prompt throughput: 36639.4 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 912 reqs, GPU KV cache usage: 34.8%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:41:52 [loggers.py:127] Engine 000: Avg prompt throughput: 36636.1 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 866 reqs, GPU KV cache usage: 34.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:42:03 [loggers.py:127] Engine 000: Avg prompt throughput: 36632.2 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 820 reqs, GPU KV cache usage: 34.6%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:42:13 [loggers.py:127] Engine 000: Avg prompt throughput: 36625.1 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 774 reqs, GPU KV cache usage: 34.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:42:23 [loggers.py:127] Engine 000: Avg prompt throughput: 36656.0 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 728 reqs, GPU KV cache usage: 34.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:42:33 [loggers.py:127] Engine 000: Avg prompt throughput: 36577.0 tokens/s, Avg generation throughput: 44.6 tokens/s, Running: 19 reqs, Waiting: 682 reqs, GPU KV cache usage: 34.3%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:42:44 [loggers.py:127] Engine 000: Avg prompt throughput: 36594.6 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 636 reqs, GPU KV cache usage: 34.2%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:42:54 [loggers.py:127] Engine 000: Avg prompt throughput: 36583.5 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 590 reqs, GPU KV cache usage: 34.1%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:43:04 [loggers.py:127] Engine 000: Avg prompt throughput: 36605.7 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 544 reqs, GPU KV cache usage: 34.0%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:43:15 [loggers.py:127] Engine 000: Avg prompt throughput: 36639.6 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 498 reqs, GPU KV cache usage: 33.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:43:25 [loggers.py:127] Engine 000: Avg prompt throughput: 36599.5 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 452 reqs, GPU KV cache usage: 33.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:43:35 [loggers.py:127] Engine 000: Avg prompt throughput: 36624.1 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 406 reqs, GPU KV cache usage: 33.8%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:43:45 [loggers.py:127] Engine 000: Avg prompt throughput: 36621.1 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 360 reqs, GPU KV cache usage: 33.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:43:56 [loggers.py:127] Engine 000: Avg prompt throughput: 36611.2 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 314 reqs, GPU KV cache usage: 33.6%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:44:06 [loggers.py:127] Engine 000: Avg prompt throughput: 36563.3 tokens/s, Avg generation throughput: 44.6 tokens/s, Running: 19 reqs, Waiting: 268 reqs, GPU KV cache usage: 33.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:44:16 [loggers.py:127] Engine 000: Avg prompt throughput: 36625.2 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 222 reqs, GPU KV cache usage: 33.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:44:27 [loggers.py:127] Engine 000: Avg prompt throughput: 36618.4 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 176 reqs, GPU KV cache usage: 33.3%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:44:37 [loggers.py:127] Engine 000: Avg prompt throughput: 35854.3 tokens/s, Avg generation throughput: 43.8 tokens/s, Running: 19 reqs, Waiting: 131 reqs, GPU KV cache usage: 35.1%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:44:47 [loggers.py:127] Engine 000: Avg prompt throughput: 37363.6 tokens/s, Avg generation throughput: 45.6 tokens/s, Running: 19 reqs, Waiting: 84 reqs, GPU KV cache usage: 35.0%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:44:58 [loggers.py:127] Engine 000: Avg prompt throughput: 36579.3 tokens/s, Avg generation throughput: 44.7 tokens/s, Running: 19 reqs, Waiting: 38 reqs, GPU KV cache usage: 34.9%, Prefix cache hit rate: 0.1%
+Throughput: 4.46 requests/s, 36595.15 total tokens/s, 44.62 output tokens/s
+Total num prompt tokens:  16383987
+Total num output tokens:  20000
+=== Starting FP8 Benchmark (1GPU) ===
+Processing FP8 | Input Length: 512
+INFO 01-09 05:45:32 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:45:36 [datasets.py:507] Sampling input_len from [512, 512] and output_len from [10, 10]
+INFO 01-09 05:45:38 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:45:38 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:45:38 [model.py:1510] Using max model len 131072
+INFO 01-09 05:45:38 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:45:41 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:44 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:44 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:45 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:45 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:45 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:45 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:45 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:53 [default_loader.py:267] Loading weights took 7.55 seconds
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:45:53 [gpu_model_runner.py:2653] Model loading took 8.4889 GiB and 7.824798 seconds
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:00 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/0156355f47/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:00 [backends.py:559] Dynamo bytecode transform time: 6.13 s
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:03 [backends.py:197] Cache the graph for dynamic shape for later use
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:27 [backends.py:218] Compiling a graph for dynamic shape takes 26.79 s
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:38 [monitor.py:34] torch.compile takes 32.92 s in total
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:38 [gpu_worker.py:298] Available KV cache memory: 60.69 GiB
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:39 [kv_cache_utils.py:1087] GPU KV cache size: 497,136 tokens
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:39 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.79x
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:43 [gpu_model_runner.py:3480] Graph capturing finished in 4 secs, took -1.87 GiB
+[1;36m(EngineCore_DP0 pid=2055113)[0;0m INFO 01-09 05:46:43 [core.py:210] init engine (profile, create kv cache, warmup model) took 49.65 seconds
+INFO 01-09 05:46:43 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 31071
+INFO 01-09 05:46:44 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:46:56 [loggers.py:127] Engine 000: Avg prompt throughput: 56833.7 tokens/s, Avg generation throughput: 999.6 tokens/s, Running: 286 reqs, Waiting: 595 reqs, GPU KV cache usage: 30.2%, Prefix cache hit rate: 0.5%
+Throughput: 111.82 requests/s, 58251.51 total tokens/s, 1118.23 output tokens/s
+Total num prompt tokens:  1021854
+Total num output tokens:  20000
+Processing FP8 | Input Length: 1024
+INFO 01-09 05:47:27 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:47:30 [datasets.py:507] Sampling input_len from [1024, 1024] and output_len from [10, 10]
+INFO 01-09 05:47:35 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:47:35 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:47:35 [model.py:1510] Using max model len 131072
+INFO 01-09 05:47:35 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:47:37 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:40 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:40 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:41 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:41 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:41 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:41 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:42 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:48 [default_loader.py:267] Loading weights took 6.75 seconds
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:49 [gpu_model_runner.py:2653] Model loading took 8.4889 GiB and 6.973031 seconds
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:55 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/0156355f47/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:55 [backends.py:559] Dynamo bytecode transform time: 6.20 s
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:47:59 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.645 s
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:48:00 [monitor.py:34] torch.compile takes 6.20 s in total
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:48:01 [gpu_worker.py:298] Available KV cache memory: 60.69 GiB
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:48:01 [kv_cache_utils.py:1087] GPU KV cache size: 497,136 tokens
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:48:01 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.79x
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:48:06 [gpu_model_runner.py:3480] Graph capturing finished in 4 secs, took -1.88 GiB
+[1;36m(EngineCore_DP0 pid=2062294)[0;0m INFO 01-09 05:48:06 [core.py:210] init engine (profile, create kv cache, warmup model) took 17.23 seconds
+INFO 01-09 05:48:07 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 31071
+INFO 01-09 05:48:07 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:48:21 [loggers.py:127] Engine 000: Avg prompt throughput: 57262.8 tokens/s, Avg generation throughput: 509.6 tokens/s, Running: 144 reqs, Waiting: 1210 reqs, GPU KV cache usage: 30.0%, Prefix cache hit rate: 0.2%
+INFO 01-09 05:48:31 [loggers.py:127] Engine 000: Avg prompt throughput: 57649.1 tokens/s, Avg generation throughput: 563.8 tokens/s, Running: 144 reqs, Waiting: 635 reqs, GPU KV cache usage: 30.0%, Prefix cache hit rate: 0.4%
+INFO 01-09 05:48:41 [loggers.py:127] Engine 000: Avg prompt throughput: 57339.4 tokens/s, Avg generation throughput: 560.0 tokens/s, Running: 145 reqs, Waiting: 62 reqs, GPU KV cache usage: 29.9%, Prefix cache hit rate: 0.3%
+Throughput: 56.18 requests/s, 58005.51 total tokens/s, 561.81 output tokens/s
+Total num prompt tokens:  2044935
+Total num output tokens:  20000
+Processing FP8 | Input Length: 2048
+INFO 01-09 05:49:07 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:49:10 [datasets.py:507] Sampling input_len from [2048, 2048] and output_len from [10, 10]
+INFO 01-09 05:49:20 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:49:20 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:49:20 [model.py:1510] Using max model len 131072
+INFO 01-09 05:49:20 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:49:23 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:25 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:25 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:26 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:27 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:27 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:27 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:27 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:33 [default_loader.py:267] Loading weights took 5.86 seconds
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:33 [gpu_model_runner.py:2653] Model loading took 8.4889 GiB and 6.129567 seconds
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:40 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/0156355f47/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:40 [backends.py:559] Dynamo bytecode transform time: 6.21 s
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:44 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.596 s
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:45 [monitor.py:34] torch.compile takes 6.21 s in total
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:46 [gpu_worker.py:298] Available KV cache memory: 60.69 GiB
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:46 [kv_cache_utils.py:1087] GPU KV cache size: 497,136 tokens
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:46 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.79x
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:50 [gpu_model_runner.py:3480] Graph capturing finished in 4 secs, took -1.88 GiB
+[1;36m(EngineCore_DP0 pid=2068619)[0;0m INFO 01-09 05:49:50 [core.py:210] init engine (profile, create kv cache, warmup model) took 16.56 seconds
+INFO 01-09 05:49:51 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 31071
+INFO 01-09 05:49:51 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:50:08 [loggers.py:127] Engine 000: Avg prompt throughput: 56193.2 tokens/s, Avg generation throughput: 254.3 tokens/s, Running: 73 reqs, Waiting: 1513 reqs, GPU KV cache usage: 30.0%, Prefix cache hit rate: 0.2%
+INFO 01-09 05:50:18 [loggers.py:127] Engine 000: Avg prompt throughput: 56151.2 tokens/s, Avg generation throughput: 274.5 tokens/s, Running: 73 reqs, Waiting: 1234 reqs, GPU KV cache usage: 30.0%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:50:29 [loggers.py:127] Engine 000: Avg prompt throughput: 56135.8 tokens/s, Avg generation throughput: 274.3 tokens/s, Running: 74 reqs, Waiting: 954 reqs, GPU KV cache usage: 30.5%, Prefix cache hit rate: 0.2%
+INFO 01-09 05:50:39 [loggers.py:127] Engine 000: Avg prompt throughput: 56213.0 tokens/s, Avg generation throughput: 275.2 tokens/s, Running: 72 reqs, Waiting: 674 reqs, GPU KV cache usage: 29.8%, Prefix cache hit rate: 0.3%
+INFO 01-09 05:50:49 [loggers.py:127] Engine 000: Avg prompt throughput: 56190.4 tokens/s, Avg generation throughput: 274.4 tokens/s, Running: 73 reqs, Waiting: 394 reqs, GPU KV cache usage: 29.8%, Prefix cache hit rate: 0.2%
+INFO 01-09 05:50:59 [loggers.py:127] Engine 000: Avg prompt throughput: 56017.3 tokens/s, Avg generation throughput: 273.2 tokens/s, Running: 73 reqs, Waiting: 115 reqs, GPU KV cache usage: 29.8%, Prefix cache hit rate: 0.3%
+Throughput: 27.46 requests/s, 56451.19 total tokens/s, 274.58 output tokens/s
+Total num prompt tokens:  4091758
+Total num output tokens:  20000
+Processing FP8 | Input Length: 4096
+INFO 01-09 05:51:29 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:51:32 [datasets.py:507] Sampling input_len from [4096, 4096] and output_len from [10, 10]
+INFO 01-09 05:51:51 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:51:51 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:51:51 [model.py:1510] Using max model len 131072
+INFO 01-09 05:51:51 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:51:54 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:51:57 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:51:57 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:51:57 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:51:58 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:51:58 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:51:58 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:51:58 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:04 [default_loader.py:267] Loading weights took 5.98 seconds
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:05 [gpu_model_runner.py:2653] Model loading took 8.4889 GiB and 6.229701 seconds
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:11 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/0156355f47/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:11 [backends.py:559] Dynamo bytecode transform time: 6.49 s
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:15 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.580 s
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:16 [monitor.py:34] torch.compile takes 6.49 s in total
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:17 [gpu_worker.py:298] Available KV cache memory: 60.69 GiB
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:17 [kv_cache_utils.py:1087] GPU KV cache size: 497,136 tokens
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:17 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.79x
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:21 [gpu_model_runner.py:3480] Graph capturing finished in 4 secs, took -1.88 GiB
+[1;36m(EngineCore_DP0 pid=2077949)[0;0m INFO 01-09 05:52:21 [core.py:210] init engine (profile, create kv cache, warmup model) took 16.67 seconds
+INFO 01-09 05:52:22 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 31071
+INFO 01-09 05:52:22 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:52:46 [loggers.py:127] Engine 000: Avg prompt throughput: 53502.1 tokens/s, Avg generation throughput: 123.2 tokens/s, Running: 37 reqs, Waiting: 1683 reqs, GPU KV cache usage: 30.1%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:52:56 [loggers.py:127] Engine 000: Avg prompt throughput: 53758.0 tokens/s, Avg generation throughput: 131.3 tokens/s, Running: 37 reqs, Waiting: 1551 reqs, GPU KV cache usage: 29.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:53:06 [loggers.py:127] Engine 000: Avg prompt throughput: 53274.2 tokens/s, Avg generation throughput: 130.7 tokens/s, Running: 36 reqs, Waiting: 1420 reqs, GPU KV cache usage: 29.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:53:16 [loggers.py:127] Engine 000: Avg prompt throughput: 53590.8 tokens/s, Avg generation throughput: 130.3 tokens/s, Running: 37 reqs, Waiting: 1288 reqs, GPU KV cache usage: 30.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:53:26 [loggers.py:127] Engine 000: Avg prompt throughput: 53492.9 tokens/s, Avg generation throughput: 130.7 tokens/s, Running: 37 reqs, Waiting: 1156 reqs, GPU KV cache usage: 30.2%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:53:36 [loggers.py:127] Engine 000: Avg prompt throughput: 53579.8 tokens/s, Avg generation throughput: 130.8 tokens/s, Running: 37 reqs, Waiting: 1024 reqs, GPU KV cache usage: 30.0%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:53:47 [loggers.py:127] Engine 000: Avg prompt throughput: 53552.2 tokens/s, Avg generation throughput: 130.8 tokens/s, Running: 37 reqs, Waiting: 892 reqs, GPU KV cache usage: 29.8%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:53:57 [loggers.py:127] Engine 000: Avg prompt throughput: 53402.8 tokens/s, Avg generation throughput: 130.4 tokens/s, Running: 37 reqs, Waiting: 760 reqs, GPU KV cache usage: 30.4%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:54:07 [loggers.py:127] Engine 000: Avg prompt throughput: 53612.4 tokens/s, Avg generation throughput: 130.9 tokens/s, Running: 37 reqs, Waiting: 628 reqs, GPU KV cache usage: 30.2%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:54:17 [loggers.py:127] Engine 000: Avg prompt throughput: 53692.9 tokens/s, Avg generation throughput: 131.2 tokens/s, Running: 37 reqs, Waiting: 496 reqs, GPU KV cache usage: 30.0%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:54:27 [loggers.py:127] Engine 000: Avg prompt throughput: 54150.9 tokens/s, Avg generation throughput: 132.2 tokens/s, Running: 37 reqs, Waiting: 360 reqs, GPU KV cache usage: 29.8%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:54:37 [loggers.py:127] Engine 000: Avg prompt throughput: 53633.0 tokens/s, Avg generation throughput: 130.9 tokens/s, Running: 37 reqs, Waiting: 229 reqs, GPU KV cache usage: 30.4%, Prefix cache hit rate: 0.1%
+INFO 01-09 05:54:47 [loggers.py:127] Engine 000: Avg prompt throughput: 54530.0 tokens/s, Avg generation throughput: 132.9 tokens/s, Running: 38 reqs, Waiting: 92 reqs, GPU KV cache usage: 31.0%, Prefix cache hit rate: 0.2%
+Throughput: 13.11 requests/s, 53829.70 total tokens/s, 131.14 output tokens/s
+Total num prompt tokens:  8189275
+Total num output tokens:  20000
+Processing FP8 | Input Length: 8192
+INFO 01-09 05:55:19 [__init__.py:216] Automatically detected platform cuda.
+When dataset path is not set, it will default to random dataset
+INFO 01-09 05:55:22 [datasets.py:507] Sampling input_len from [8192, 8192] and output_len from [10, 10]
+INFO 01-09 05:56:00 [utils.py:233] non-default args: {'tokenizer': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', 'trust_remote_code': True, 'seed': 0, 'num_redundant_experts': None, 'eplb_window_size': None, 'eplb_step_interval': None, 'eplb_log_balancedness': None, 'quantization': 'fp8', 'enable_lora': None, 'model': '/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B'}
+INFO 01-09 05:56:00 [model.py:547] Resolved architecture: LlamaForCausalLM
+INFO 01-09 05:56:00 [model.py:1510] Using max model len 131072
+INFO 01-09 05:56:00 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 01-09 05:56:02 [__init__.py:216] Automatically detected platform cuda.
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:05 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:05 [core.py:77] Initializing a V1 LLM engine (v0.11.0+582e4e37.nv25.11) with config: model='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', speculative_config=None, tokenizer='/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention","vllm.sparse_attn_indexer"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":[2,1],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:06 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:06 [topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:07 [gpu_model_runner.py:2602] Starting to load model /lustre/share/downloaded/models/meta-llama/Llama-Guard-3-8B...
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:07 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:07 [cuda.py:366] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:13 [default_loader.py:267] Loading weights took 5.77 seconds
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:13 [gpu_model_runner.py:2653] Model loading took 8.4889 GiB and 5.975973 seconds
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:20 [backends.py:548] Using cache directory: /home/user02193/.cache/vllm/torch_compile_cache/0156355f47/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:20 [backends.py:559] Dynamo bytecode transform time: 6.23 s
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:23 [backends.py:164] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.459 s
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:24 [monitor.py:34] torch.compile takes 6.23 s in total
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:25 [gpu_worker.py:298] Available KV cache memory: 60.69 GiB
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:25 [kv_cache_utils.py:1087] GPU KV cache size: 497,136 tokens
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:25 [kv_cache_utils.py:1091] Maximum concurrency for 131,072 tokens per request: 3.79x
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:29 [gpu_model_runner.py:3480] Graph capturing finished in 4 secs, took -1.88 GiB
+[1;36m(EngineCore_DP0 pid=2093915)[0;0m INFO 01-09 05:56:29 [core.py:210] init engine (profile, create kv cache, warmup model) took 16.19 seconds
+INFO 01-09 05:56:30 [loggers.py:147] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 31071
+INFO 01-09 05:56:30 [llm.py:306] Supported_tasks: ['generate']
+INFO 01-09 05:57:08 [loggers.py:127] Engine 000: Avg prompt throughput: 48656.6 tokens/s, Avg generation throughput: 57.0 tokens/s, Running: 19 reqs, Waiting: 1775 reqs, GPU KV cache usage: 31.0%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:57:18 [loggers.py:127] Engine 000: Avg prompt throughput: 49512.5 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 1713 reqs, GPU KV cache usage: 30.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:57:28 [loggers.py:127] Engine 000: Avg prompt throughput: 49553.2 tokens/s, Avg generation throughput: 60.5 tokens/s, Running: 19 reqs, Waiting: 1651 reqs, GPU KV cache usage: 30.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:57:38 [loggers.py:127] Engine 000: Avg prompt throughput: 49541.7 tokens/s, Avg generation throughput: 60.5 tokens/s, Running: 19 reqs, Waiting: 1589 reqs, GPU KV cache usage: 30.6%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:57:49 [loggers.py:127] Engine 000: Avg prompt throughput: 49430.6 tokens/s, Avg generation throughput: 60.3 tokens/s, Running: 19 reqs, Waiting: 1527 reqs, GPU KV cache usage: 30.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:57:59 [loggers.py:127] Engine 000: Avg prompt throughput: 49380.6 tokens/s, Avg generation throughput: 60.3 tokens/s, Running: 19 reqs, Waiting: 1465 reqs, GPU KV cache usage: 30.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:58:09 [loggers.py:127] Engine 000: Avg prompt throughput: 49512.8 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 1403 reqs, GPU KV cache usage: 30.3%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:58:19 [loggers.py:127] Engine 000: Avg prompt throughput: 49654.0 tokens/s, Avg generation throughput: 60.6 tokens/s, Running: 19 reqs, Waiting: 1341 reqs, GPU KV cache usage: 30.2%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:58:30 [loggers.py:127] Engine 000: Avg prompt throughput: 49455.5 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 1279 reqs, GPU KV cache usage: 30.1%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:58:40 [loggers.py:127] Engine 000: Avg prompt throughput: 49455.3 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 1217 reqs, GPU KV cache usage: 30.0%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:58:50 [loggers.py:127] Engine 000: Avg prompt throughput: 49606.7 tokens/s, Avg generation throughput: 60.6 tokens/s, Running: 19 reqs, Waiting: 1155 reqs, GPU KV cache usage: 29.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:59:00 [loggers.py:127] Engine 000: Avg prompt throughput: 49443.2 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 1093 reqs, GPU KV cache usage: 29.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:59:11 [loggers.py:127] Engine 000: Avg prompt throughput: 48829.1 tokens/s, Avg generation throughput: 59.6 tokens/s, Running: 19 reqs, Waiting: 1032 reqs, GPU KV cache usage: 31.3%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:59:21 [loggers.py:127] Engine 000: Avg prompt throughput: 49622.3 tokens/s, Avg generation throughput: 60.6 tokens/s, Running: 19 reqs, Waiting: 970 reqs, GPU KV cache usage: 31.2%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:59:31 [loggers.py:127] Engine 000: Avg prompt throughput: 49586.1 tokens/s, Avg generation throughput: 60.5 tokens/s, Running: 19 reqs, Waiting: 908 reqs, GPU KV cache usage: 31.1%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:59:41 [loggers.py:127] Engine 000: Avg prompt throughput: 49515.7 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 846 reqs, GPU KV cache usage: 30.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 05:59:52 [loggers.py:127] Engine 000: Avg prompt throughput: 49436.9 tokens/s, Avg generation throughput: 60.3 tokens/s, Running: 19 reqs, Waiting: 784 reqs, GPU KV cache usage: 30.8%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:00:02 [loggers.py:127] Engine 000: Avg prompt throughput: 49427.6 tokens/s, Avg generation throughput: 60.3 tokens/s, Running: 19 reqs, Waiting: 722 reqs, GPU KV cache usage: 30.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:00:12 [loggers.py:127] Engine 000: Avg prompt throughput: 49518.3 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 660 reqs, GPU KV cache usage: 30.6%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:00:22 [loggers.py:127] Engine 000: Avg prompt throughput: 49414.5 tokens/s, Avg generation throughput: 60.3 tokens/s, Running: 19 reqs, Waiting: 598 reqs, GPU KV cache usage: 30.5%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:00:33 [loggers.py:127] Engine 000: Avg prompt throughput: 49510.7 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 536 reqs, GPU KV cache usage: 30.4%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:00:43 [loggers.py:127] Engine 000: Avg prompt throughput: 49505.8 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 474 reqs, GPU KV cache usage: 30.3%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:00:53 [loggers.py:127] Engine 000: Avg prompt throughput: 49373.6 tokens/s, Avg generation throughput: 60.3 tokens/s, Running: 19 reqs, Waiting: 412 reqs, GPU KV cache usage: 30.2%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:01:04 [loggers.py:127] Engine 000: Avg prompt throughput: 49449.3 tokens/s, Avg generation throughput: 60.4 tokens/s, Running: 19 reqs, Waiting: 350 reqs, GPU KV cache usage: 30.0%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:01:14 [loggers.py:127] Engine 000: Avg prompt throughput: 49535.6 tokens/s, Avg generation throughput: 60.5 tokens/s, Running: 19 reqs, Waiting: 288 reqs, GPU KV cache usage: 29.9%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:01:24 [loggers.py:127] Engine 000: Avg prompt throughput: 49409.1 tokens/s, Avg generation throughput: 60.3 tokens/s, Running: 19 reqs, Waiting: 226 reqs, GPU KV cache usage: 29.8%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:01:34 [loggers.py:127] Engine 000: Avg prompt throughput: 48608.6 tokens/s, Avg generation throughput: 60.1 tokens/s, Running: 18 reqs, Waiting: 165 reqs, GPU KV cache usage: 29.7%, Prefix cache hit rate: 0.0%
+INFO 01-09 06:01:45 [loggers.py:127] Engine 000: Avg prompt throughput: 50329.9 tokens/s, Avg generation throughput: 60.6 tokens/s, Running: 20 reqs, Waiting: 102 reqs, GPU KV cache usage: 32.9%, Prefix cache hit rate: 0.1%
+INFO 01-09 06:01:55 [loggers.py:127] Engine 000: Avg prompt throughput: 49534.1 tokens/s, Avg generation throughput: 60.6 tokens/s, Running: 19 reqs, Waiting: 40 reqs, GPU KV cache usage: 31.1%, Prefix cache hit rate: 0.1%
+Throughput: 6.03 requests/s, 49474.49 total tokens/s, 60.32 output tokens/s
+Total num prompt tokens:  16383987
+Total num output tokens:  20000
+Job finished

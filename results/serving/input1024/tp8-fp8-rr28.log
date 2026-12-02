@@ -1,0 +1,5 @@
+# Averaged from 3 remeasure runs: tp8-fp8-rr28-r1.log, tp8-fp8-rr28-r2.log, tp8-fp8-rr28-r3.log
+Request rate configured (RPS):                    28.0
+Mean TTFT (ms):                          507.12
+Median TTFT (ms):                        463.65
+P99 TTFT (ms):                           1349.47

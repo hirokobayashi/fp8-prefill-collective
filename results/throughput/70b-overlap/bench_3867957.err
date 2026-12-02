@@ -1,0 +1,6 @@
+/usr/local/lib/python3.12/dist-packages/vllm/benchmarks/throughput.py:848: UserWarning: Both --prefix-len and --random-prefix-len are specified. The random version (--random-prefix-len) will be preferred in this run.
+  validate_args(args)
+(Worker_TP0 pid=3958218) Loading safetensors checkpoint shards:   0% Completed | 0/30 [00:00<?, ?it/s]
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** JOB 3867957 ON srdgx00066 CANCELLED AT 2026-05-27T15:59:06 ***
+slurmstepd: error: *** STEP 3867957.0 ON srdgx00066 CANCELLED AT 2026-05-27T15:59:06 ***

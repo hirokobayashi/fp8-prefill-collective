@@ -1,0 +1,8 @@
+Job started on srdgx00097
+=== Starting FP8 + Compilation Config Benchmark ===
+Processing FP8+CompilationConfig | Input Length: 512
+Processing FP8+CompilationConfig | Input Length: 1024
+Processing FP8+CompilationConfig | Input Length: 2048
+Processing FP8+CompilationConfig | Input Length: 4096
+Processing FP8+CompilationConfig | Input Length: 8192
+Job finished

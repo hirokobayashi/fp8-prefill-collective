@@ -1,0 +1,111 @@
+TP=8
+
+============ Serving Benchmark Result ============
+Successful requests:                     500       
+Request rate configured (RPS):           8.00      
+Benchmark duration (s):                  62.78     
+Total input tokens:                      1022553   
+Total generated tokens:                  4812      
+Request throughput (req/s):              7.96      
+Output token throughput (tok/s):         76.65     
+Peak output token throughput (tok/s):    165.00    
+Peak concurrent requests:                28.00     
+Total Token throughput (tok/s):          16364.66  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          191.32    
+Median TTFT (ms):                        156.01    
+P99 TTFT (ms):                           608.84    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          42.27     
+Median TPOT (ms):                        29.50     
+P99 TPOT (ms):                           153.51    
+p---------------Inter-token Latency----------------
+Mean ITL (ms):                           41.70     
+Median ITL (ms):                         9.39      
+P99 ITL (ms):                            265.88    
+==================================================
+
+BF16 rate=12
+Mean ITL (ms):                           8.78      
+Median ITL (ms):                         8.54      
+P99 ITL (ms):                            10.96     
+==================================================
+
+request_rate=12
+============ Serving Benchmark Result ============
+Successful requests:                     500       
+Request rate configured (RPS):           12.00     
+Benchmark duration (s):                  41.92     
+Total input tokens:                      1022378   
+Total generated tokens:                  4856      
+Request throughput (req/s):              11.93     
+Output token throughput (tok/s):         115.85    
+Peak output token throughput (tok/s):    240.00    
+Peak concurrent requests:                45.00     
+Total Token throughput (tok/s):          24507.05  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          282.29    
+Median TTFT (ms):                        251.86    
+P99 TTFT (ms):                           644.89    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          91.15     
+Median TPOT (ms):                        89.47     
+P99 TPOT (ms):                           224.72    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           90.54     
+Median ITL (ms):                         86.18     
+P99 ITL (ms):                            268.60    
+==================================================
+
+requst_rate=14
+============ Serving Benchmark Result ============
+Successful requests:                     500       
+Request rate configured (RPS):           14.00     
+Benchmark duration (s):                  36.15     
+Total input tokens:                      1022835   
+Total generated tokens:                  4863      
+Request throughput (req/s):              13.83     
+Output token throughput (tok/s):         134.53    
+Peak output token throughput (tok/s):    270.00    
+Peak concurrent requests:                70.00     
+Total Token throughput (tok/s):          28430.43  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          604.02    
+Median TTFT (ms):                        595.44    
+P99 TTFT (ms):                           1222.04   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          186.59    
+Median TPOT (ms):                        224.55    
+P99 TPOT (ms):                           268.16    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           186.04    
+Median ITL (ms):                         266.25    
+P99 ITL (ms):                            270.74    
+==================================================
+
+
+request_rate=16
+============ Serving Benchmark Result ============
+Successful requests:                     500       
+Request rate configured (RPS):           16.00     
+Benchmark duration (s):                  33.67     
+Total input tokens:                      1022996   
+Total generated tokens:                  4852      
+Request throughput (req/s):              14.85     
+Output token throughput (tok/s):         144.11    
+Peak output token throughput (tok/s):    309.00    
+Peak concurrent requests:                99.00     
+Total Token throughput (tok/s):          30527.26  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2007.51   
+Median TTFT (ms):                        2395.32   
+P99 TTFT (ms):                           3261.97   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          250.35    
+Median TPOT (ms):                        267.86    
+P99 TPOT (ms):                           269.46    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           250.13    
+Median ITL (ms):                         267.76    
+P99 ITL (ms):                            273.93    
+==================================================

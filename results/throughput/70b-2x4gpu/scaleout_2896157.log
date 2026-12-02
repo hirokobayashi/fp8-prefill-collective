@@ -1,0 +1,10 @@
+Launching task on GPU 0 > logs_scaleout/gpu_0.log
+Launching task on GPU 1 > logs_scaleout/gpu_1.log
+All 2 instances finished.
+=== Summary of Scale-out Performance ===
+GPU 0: 2.25 req/s
+GPU 1: 2.25 req/s
+----------------------------------------
+INPUT LEN 8192
+Total Node Throughput: 4.50 req/s
+Job finished
